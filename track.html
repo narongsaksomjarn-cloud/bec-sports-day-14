@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-i18n="page_title">ตรวจสอบสถานะคำสั่งซื้อ · BEC Sports Day 14</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Noto Sans Thai"', 'sans-serif'] },
+                    colors: {
+                        apple: {
+                            text: '#1D1D1F',
+                            sub: '#86868B',
+                            bg: '#F5F5F7',
+                            border: '#E5E5EA',
+                            blue: '#0071E3',
+                            blueHover: '#0077ED',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            background-color: #F5F5F7;
+            color: #1D1D1F;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#0071E3] selection:text-white bg-[#F5F5F7] text-[#1D1D1F] min-h-[100dvh] flex flex-col">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="w-full max-w-[780px] mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-gray-200/90 hover:bg-white text-xs sm:text-[13px] font-medium text-[#1D1D1F] shadow-sm transition-all active:scale-95">
+            <i class="ri-arrow-left-s-line text-base text-[#0071E3]"></i>
+            <span data-i18n="nav_back_home">กลับหน้าหลัก</span>
+        </a>
+
+        <div class="flex items-center bg-white/95 backdrop-blur-md border border-gray-200/90 rounded-full p-1 shadow-sm">
+            <button type="button"
+                    id="langBtn-th"
+                    onclick="setLanguage('th')"
+                    class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-[#1D1D1F] bg-[#E8E8ED]"
+                    aria-label="Switch to Thai">
+                TH
+            </button>
+            <button type="button"
+                    id="langBtn-en"
+                    onclick="setLanguage('en')"
+                    class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-[#86868B] hover:text-[#1D1D1F]"
+                    aria-label="Switch to English">
+                EN
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full max-w-[780px] mx-auto px-4 sm:px-6 pt-3 pb-10">
+        <!-- HERO HEADING -->
+        <div class="text-center mb-6 sm:mb-7">
+            <div class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#0071E3] mb-1">
+                BEC SPORTS DAY 14
+            </div>
+            <h1 data-i18n="hero_heading" class="text-2xl sm:text-[34px] font-bold tracking-tight text-[#1D1D1F] leading-tight">
+                ตรวจสอบสถานะคำสั่งซื้อ
+            </h1>
+            <p data-i18n="hero_subheading" class="text-xs sm:text-sm text-[#6E6E73] mt-1.5">
+                เช็กผลตรวจสลิป สถานะการเตรียมเสื้อ และเลขพัสดุแบบเรียลไทม์
+            </p>
+        </div>
+
+        <!-- SEARCH CARD -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.04)] border border-gray-200/70 mb-6">
+            <!-- TWO-TAB MODE SWITCHER -->
+            <div class="grid grid-cols-2 bg-[#F5F5F7] p-1 rounded-2xl mb-5 border border-gray-200/60">
+                <button type="button"
+                        id="tabModeRef"
+                        onclick="setSearchMode('ref')"
+                        class="py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-semibold transition-all bg-white text-[#1D1D1F] shadow-sm">
+                    <span data-i18n="tab_ref_mode">รหัสอ้างอิง 8 หลัก</span>
+                </button>
+                <button type="button"
+                        id="tabModeName"
+                        onclick="setSearchMode('name')"
+                        class="py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-medium transition-all text-[#6E6E73] hover:text-[#1D1D1F]">
+                    <span data-i18n="tab_name_mode">ลืมรหัส? ใช้ชื่อจริง</span>
+                </button>
+            </div>
+
+            <form id="trackForm" onsubmit="handleTrackSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="phoneInput" class="block text-xs sm:text-[13px] font-semibold text-[#1D1D1F] mb-1.5" data-i18n="label_phone">
+                        เบอร์โทรศัพท์ที่ใช้สั่งซื้อ (10 หลัก)
+                    </label>
+                    <input type="tel"
+                           id="phoneInput"
+                           inputmode="numeric"
+                           maxlength="10"
+                           autocomplete="tel"
+                           data-i18n-placeholder="ph_phone"
+                           placeholder="เช่น 0951234567"
+                           class="w-full h-12 px-4 rounded-2xl bg-[#F5F5F7] border border-transparent focus:bg-white focus:border-[#0071E3] focus:ring-4 focus:ring-[#0071E3]/10 text-[15px] font-medium tracking-wide outline-none transition-all tabular-nums" />
+                </div>
+
+                <div id="refFieldWrap">
+                    <label for="refInput" class="block text-xs sm:text-[13px] font-semibold text-[#1D1D1F] mb-1.5" data-i18n="label_ref">
+                        รหัสอ้างอิง 8 หลัก (จากภาพสรุปคำสั่งซื้อ)
+                    </label>
+                    <input type="text"
+                           id="refInput"
+                           maxlength="12"
+                           autocomplete="off"
+                           spellcheck="false"
+                           autocapitalize="characters"
+                           data-i18n-placeholder="ph_ref"
+                           placeholder="เช่น 161C83E9"
+                           class="w-full h-12 px-4 rounded-2xl bg-[#F5F5F7] border border-transparent focus:bg-white focus:border-[#0071E3] focus:ring-4 focus:ring-[#0071E3]/10 text-[15px] font-mono uppercase tracking-wider outline-none transition-all" />
+                </div>
+
+                <div id="nameFieldWrap" class="hidden">
+                    <label for="nameInput" class="block text-xs sm:text-[13px] font-semibold text-[#1D1D1F] mb-1.5" data-i18n="label_name">
+                        ชื่อผู้สั่งซื้อ (ไม่ต้องใส่คำนำหน้าก็ได้)
+                    </label>
+                    <input type="text"
+                           id="nameInput"
+                           autocomplete="name"
+                           data-i18n-placeholder="ph_name"
+                           placeholder="เช่น ณรงค์ศักดิ์"
+                           class="w-full h-12 px-4 rounded-2xl bg-[#F5F5F7] border border-transparent focus:bg-white focus:border-[#0071E3] focus:ring-4 focus:ring-[#0071E3]/10 text-[15px] font-medium outline-none transition-all" />
+                </div>
+
+                <!-- INLINE ERROR BANNER -->
+                <div id="errorBanner" class="hidden rounded-2xl bg-red-50 border border-red-200/80 px-4 py-3 text-xs sm:text-[13px] text-red-700 flex items-start gap-2.5">
+                    <i class="ri-error-warning-fill text-base text-red-500 shrink-0 mt-0.5"></i>
+                    <span id="errorBannerText" class="leading-relaxed"></span>
+                </div>
+
+                <button type="submit"
+                        id="submitTrackBtn"
+                        class="w-full h-[50px] rounded-full bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.98] text-white font-semibold text-[15px] shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <i class="ri-search-line text-lg"></i>
+                    <span data-i18n="btn_check_status">ตรวจสอบสถานะ</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- RESULTS CONTAINER -->
+        <section id="resultsSection" class="space-y-4"></section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-[780px] mx-auto px-4 sm:px-6 pb-8 pt-4 border-t border-gray-200/80 text-center space-y-1.5">
+        <p class="text-[12.5px] sm:text-[13.5px] font-medium text-[#424245] leading-relaxed">
+            <span data-i18n="organizer_name">สโมสรนิสิตคณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร มหาวิทยาลัยนเรศวร</span>
+        </p>
+        <p class="text-[11px] sm:text-[12px] text-[#86868B] max-w-2xl mx-auto leading-relaxed">
+            <i class="ri-shield-check-line text-[#0071E3] mr-1 align-middle"></i>
+            <span class="font-medium text-[#6E6E73]" data-i18n="privacy_title">แจ้งให้ทราบเกี่ยวกับข้อมูลส่วนบุคคล</span>:
+            <span data-i18n="privacy_desc">ข้อมูลที่กรอกจะใช้เพื่อตรวจสอบสถานะคำสั่งซื้อ และประสานงานเกี่ยวกับคำสั่งซื้อเท่านั้น</span>
+        </p>
+        <p class="text-[11px] text-[#AEAEB2] tracking-wide pt-1">
+            Designed &amp; Developed by <span class="font-medium text-[#86868B]">Narongsak Somjarn</span>
+        </p>
+    </footer>
+
+    <script>
+        const supabaseUrl = 'https://dbebgpeilylrnsidform.supabase.co';
+        const supabaseKey = 'sb_publishable_Y_Vppj0gv0Rh-OzmmX0gaA_Zq9Ji2SM';
+
+        const SHIRT_COLOR_HEX_MAP = [
+            { keyword: 'น้ำเงิน', hex: '#182B65' },
+            { keyword: 'bonnie', hex: '#182B65' },
+            { keyword: 'ชมพู', hex: '#E7C0D3' },
+            { keyword: 'peony', hex: '#E7C0D3' },
+            { keyword: 'ม่วง', hex: '#C9B6DD' },
+            { keyword: 'plum', hex: '#C9B6DD' },
+            { keyword: 'แดง', hex: '#630C10' },
+            { keyword: 'cranberry', hex: '#630C10' },
+        ];
+
+        const translations = {
+            th: {
+                page_title: 'ตรวจสอบสถานะคำสั่งซื้อ · BEC Sports Day 14',
+                nav_back_home: 'กลับหน้าหลัก',
+                hero_heading: 'ตรวจสอบสถานะคำสั่งซื้อ',
+                hero_subheading: 'เช็กผลตรวจสลิป สถานะการเตรียมเสื้อ และเลขพัสดุแบบเรียลไทม์',
+                tab_ref_mode: 'รหัสอ้างอิง 8 หลัก',
+                tab_name_mode: 'ลืมรหัส? ใช้ชื่อจริง',
+                label_phone: 'เบอร์โทรศัพท์ที่ใช้สั่งซื้อ (10 หลัก)',
+                ph_phone: 'เช่น 0951234567',
+                label_ref: 'รหัสอ้างอิง 8 หลัก (จากภาพสรุปคำสั่งซื้อ)',
+                ph_ref: 'เช่น 161C83E9',
+                label_name: 'ชื่อผู้สั่งซื้อ (ไม่ต้องใส่คำนำหน้าก็ได้)',
+                ph_name: 'เช่น ณรงค์ศักดิ์',
+                btn_check_status: 'ตรวจสอบสถานะ',
+                btn_checking: 'กำลังค้นหา...',
+                err_phone: 'กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (9–10 หลัก)',
+                err_ref: 'กรุณากรอกรหัสอ้างอิงอย่างน้อย 6 หลัก',
+                err_name: 'กรุณากรอกชื่อผู้สั่งซื้ออย่างน้อย 2 ตัวอักษร',
+                err_not_found: 'ไม่พบคำสั่งซื้อ กรุณาตรวจสอบเบอร์โทรศัพท์และข้อมูลยืนยันอีกครั้ง',
+                err_network: 'ไม่สามารถเชื่อมต่อระบบได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง',
+                results_count_prefix: 'พบทั้งหมด',
+                results_count_suffix: 'คำสั่งซื้อ',
+                ordered_at_label: 'สั่งซื้อเมื่อ',
+                status_unreviewed: 'รอตรวจสลิป',
+                status_needs_clarification: 'ขอข้อมูลเพิ่มเติม',
+                status_rejected: 'ปฏิเสธ / ยกเลิก',
+                status_verified_pending: 'ตรวจสลิปผ่านแล้ว',
+                status_verified_packed: 'แพ็กเสื้อแล้ว',
+                status_verified_shipped: 'จัดส่งพัสดุแล้ว',
+                status_verified_picked_up: 'รับเสื้อที่คณะแล้ว',
+                step_ordered: 'ได้รับออเดอร์',
+                step_verified: 'ตรวจสลิปผ่าน',
+                step_packed: 'แพ็กเสื้อแล้ว',
+                step_shipped: 'จัดส่งแล้ว',
+                step_picked_up: 'รับที่คณะแล้ว',
+                alert_clarification_title: 'สโมสรขอข้อมูลเพิ่มเติมเกี่ยวกับสลิปการโอนเงิน',
+                alert_rejected_title: 'คำสั่งซื้อนี้ถูกปฏิเสธหรือยกเลิก',
+                alert_reason_prefix: 'หมายเหตุ:',
+                alert_reason_fallback: 'กรุณาติดต่อเพจสโมสรนิสิตฯ พร้อมแจ้งรหัสอ้างอิงเพื่อตรวจสอบเพิ่มเติม',
+                alert_contact_hint: 'กรุณาทักแชทสโมสรนิสิตฯ พร้อมแจ้งรหัสอ้างอิง',
+                tracking_title: 'เลขพัสดุ (Tracking Number)',
+                btn_copy: 'คัดลอกเลขพัสดุ',
+                btn_copied: 'คัดลอกแล้ว',
+                btn_track_thpost: 'เช็กพัสดุไปรษณีย์ไทย',
+                delivery_post: 'จัดส่งไปรษณีย์',
+                delivery_pickup: 'รับที่คณะ',
+                address_label: 'ที่อยู่จัดส่ง',
+                items_section_title: 'รายการเสื้อที่สั่งซื้อ',
+                size_label: 'ไซซ์',
+                number_label: 'เบอร์',
+                subtotal_label: 'ยอดรวมค่าเสื้อ',
+                shipping_label: 'ค่าจัดส่ง',
+                grand_total_label: 'ยอดชำระสุทธิ',
+                organizer_name: 'สโมสรนิสิตคณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร มหาวิทยาลัยนเรศวร',
+                privacy_title: 'แจ้งให้ทราบเกี่ยวกับข้อมูลส่วนบุคคล',
+                privacy_desc: 'ข้อมูลที่กรอกจะใช้เพื่อตรวจสอบสถานะคำสั่งซื้อ และประสานงานเกี่ยวกับคำสั่งซื้อเท่านั้น',
+            },
+            en: {
+                page_title: 'Track Order Status · BEC Sports Day 14',
+                nav_back_home: 'Back to Home',
+                hero_heading: 'Track Your Order',
+                hero_subheading: 'Check slip verification, preparation progress, and parcel tracking in real time',
+                tab_ref_mode: '8-Char Ref Code',
+                tab_name_mode: 'Forgot Ref? Use Name',
+                label_phone: 'Phone Number Used at Checkout (10 digits)',
+                ph_phone: 'e.g. 0951234567',
+                label_ref: '8-Character Reference Code (from order receipt)',
+                ph_ref: 'e.g. 161C83E9',
+                label_name: 'Customer First/Full Name',
+                ph_name: 'e.g. Narongsak',
+                btn_check_status: 'Check Status',
+                btn_checking: 'Searching...',
+                err_phone: 'Please enter a valid 9–10 digit phone number.',
+                err_ref: 'Please enter at least 6 characters of your reference code.',
+                err_name: 'Please enter at least 2 characters of your name.',
+                err_not_found: 'No matching order found. Please check your phone number and verification info.',
+                err_network: 'Unable to reach the server right now. Please try again.',
+                results_count_prefix: 'Found',
+                results_count_suffix: 'order(s)',
+                ordered_at_label: 'Ordered on',
+                status_unreviewed: 'Pending Verification',
+                status_needs_clarification: 'Needs Clarification',
+                status_rejected: 'Rejected / Cancelled',
+                status_verified_pending: 'Payment Verified',
+                status_verified_packed: 'Packed',
+                status_verified_shipped: 'Shipped',
+                status_verified_picked_up: 'Picked Up',
+                step_ordered: 'Ordered',
+                step_verified: 'Verified',
+                step_packed: 'Packed',
+                step_shipped: 'Shipped',
+                step_picked_up: 'Picked Up',
+                alert_clarification_title: 'Additional Information Required for Your Payment Slip',
+                alert_rejected_title: 'This Order Was Rejected or Cancelled',
+                alert_reason_prefix: 'Reason:',
+                alert_reason_fallback: 'Please contact the BEC Student Club page with your reference code.',
+                alert_contact_hint: 'Please message our Student Club page and include your reference code',
+                tracking_title: 'Parcel Tracking Number',
+                btn_copy: 'Copy',
+                btn_copied: 'Copied',
+                btn_track_thpost: 'Thailand Post Track',
+                delivery_post: 'Postal Delivery',
+                delivery_pickup: 'Faculty Pickup',
+                address_label: 'Shipping Address',
+                items_section_title: 'Ordered Items',
+                size_label: 'Size',
+                number_label: 'No.',
+                subtotal_label: 'Shirts Subtotal',
+                shipping_label: 'Shipping Fee',
+                grand_total_label: 'Grand Total',
+                organizer_name: 'Student Club, Faculty of Business, Economics and Communications, Naresuan University',
+                privacy_title: 'Personal Data Notice',
+                privacy_desc: 'The information provided is used strictly to verify and coordinate your order status.',
+            },
+        };
+
+        let currentLang = 'th';
+        let currentMode = 'ref';
+        let lastOrders = null;
+
+        function t(key) {
+            return (translations[currentLang] && translations[currentLang][key]) || translations.th[key] || key;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getShirtColorHex(colorName) {
+            const lower = String(colorName || '').toLowerCase();
+            for (const item of SHIRT_COLOR_HEX_MAP) {
+                if (lower.includes(item.keyword)) return item.hex;
+            }
+            return '#86868B';
+        }
+
+        function formatBangkokDateTime(isoStr) {
+            if (!isoStr) return '-';
+            const date = new Date(isoStr);
+            if (Number.isNaN(date.getTime())) return '-';
+            return date.toLocaleString(currentLang === 'en' ? 'en-GB' : 'th-TH', {
+                timeZone: 'Asia/Bangkok',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+            });
+        }
+
+        function formatCurrency(val) {
+            return `฿${Number(val || 0).toLocaleString('en-US')}`;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'th';
+            try {
+                localStorage.setItem('bec_sports_lang', currentLang);
+            } catch (_) {}
+
+            document.documentElement.lang = currentLang;
+            document.title = t('page_title');
+
+            const thBtn = document.getElementById('langBtn-th');
+            const enBtn = document.getElementById('langBtn-en');
+            if (thBtn && enBtn) {
+                if (currentLang === 'th') {
+                    thBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-[#1D1D1F] bg-[#E8E8ED]';
+                    enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-[#86868B] hover:text-[#1D1D1F]';
+                } else {
+                    enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-[#1D1D1F] bg-[#E8E8ED]';
+                    thBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-[#86868B] hover:text-[#1D1D1F]';
+                }
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (key) el.textContent = t(key);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (key) el.setAttribute('placeholder', t(key));
+            });
+
+            if (lastOrders) {
+                renderOrders(lastOrders);
+            }
+        }
+
+        function setSearchMode(mode) {
+            currentMode = mode === 'name' ? 'name' : 'ref';
+            const tabRef = document.getElementById('tabModeRef');
+            const tabName = document.getElementById('tabModeName');
+            const refWrap = document.getElementById('refFieldWrap');
+            const nameWrap = document.getElementById('nameFieldWrap');
+
+            if (currentMode === 'ref') {
+                tabRef.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-semibold transition-all bg-white text-[#1D1D1F] shadow-sm';
+                tabName.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-medium transition-all text-[#6E6E73] hover:text-[#1D1D1F]';
+                refWrap.classList.remove('hidden');
+                nameWrap.classList.add('hidden');
+            } else {
+                tabName.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-semibold transition-all bg-white text-[#1D1D1F] shadow-sm';
+                tabRef.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-medium transition-all text-[#6E6E73] hover:text-[#1D1D1F]';
+                nameWrap.classList.remove('hidden');
+                refWrap.classList.add('hidden');
+            }
+            hideError();
+        }
+
+        function showError(msg) {
+            const banner = document.getElementById('errorBanner');
+            const textEl = document.getElementById('errorBannerText');
+            if (banner && textEl) {
+                textEl.textContent = msg;
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function hideError() {
+            const banner = document.getElementById('errorBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function setLoading(loading) {
+            const btn = document.getElementById('submitTrackBtn');
+            if (!btn) return;
+            btn.disabled = loading;
+            if (loading) {
+                btn.innerHTML = `<i class="ri-loader-4-line animate-spin text-lg"></i><span>${escapeHtml(t('btn_checking'))}</span>`;
+            } else {
+                btn.innerHTML = `<i class="ri-search-line text-lg"></i><span>${escapeHtml(t('btn_check_status'))}</span>`;
+            }
+        }
+
+        function getStatusBadge(order) {
+            const r = order.review_status || 'unreviewed';
+            const f = order.fulfillment_status || 'pending';
+
+            if (r === 'needs_clarification') {
+                return {
+                    label: t('status_needs_clarification'),
+                    cls: 'bg-orange-50 text-orange-700 border-orange-200',
+                    icon: 'ri-question-line',
+                };
+            }
+            if (r === 'rejected') {
+                return {
+                    label: t('status_rejected'),
+                    cls: 'bg-red-50 text-red-700 border-red-200',
+                    icon: 'ri-close-circle-line',
+                };
+            }
+            if (r === 'verified') {
+                if (f === 'picked_up') {
+                    return {
+                        label: t('status_verified_picked_up'),
+                        cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                        icon: 'ri-checkbox-circle-fill',
+                    };
+                }
+                if (f === 'shipped') {
+                    return {
+                        label: t('status_verified_shipped'),
+                        cls: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        icon: 'ri-truck-line',
+                    };
+                }
+                if (f === 'packed') {
+                    return {
+                        label: t('status_verified_packed'),
+                        cls: 'bg-sky-50 text-sky-700 border-sky-200',
+                        icon: 'ri-archive-line',
+                    };
+                }
+                return {
+                    label: t('status_verified_pending'),
+                    cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    icon: 'ri-shield-check-line',
+                };
+            }
+            return {
+                label: t('status_unreviewed'),
+                cls: 'bg-amber-50 text-amber-700 border-amber-200',
+                icon: 'ri-time-line',
+            };
+        }
+
+        function renderProgressSteps(order) {
+            const r = order.review_status || 'unreviewed';
+            if (r !== 'unreviewed' && r !== 'verified') return '';
+
+            const f = order.fulfillment_status || 'pending';
+            const isVerified = r === 'verified';
+            const isPacked = isVerified && ['packed', 'shipped', 'picked_up'].includes(f);
+            const isCompleted = isVerified && ['shipped', 'picked_up'].includes(f);
+
+            const steps = [
+                { label: t('step_ordered'), done: true, icon: 'ri-file-list-3-line' },
+                { label: t('step_verified'), done: isVerified, icon: 'ri-shield-check-line' },
+                { label: t('step_packed'), done: isPacked, icon: 'ri-archive-line' },
+                {
+                    label: order.is_post ? t('step_shipped') : t('step_picked_up'),
+                    done: isCompleted,
+                    icon: order.is_post ? 'ri-truck-line' : 'ri-hand-heart-line',
+                },
+            ];
+
+            let currentIdx = 0;
+            if (isCompleted) currentIdx = 3;
+            else if (isPacked) currentIdx = 2;
+            else if (isVerified) currentIdx = 1;
+
+            return `
+                <div class="bg-[#F5F5F7]/80 rounded-2xl p-4 border border-gray-200/70">
+                    <div class="grid grid-cols-4 gap-1 sm:gap-2 relative">
+                        ${steps.map((step, idx) => {
+                            const isActive = idx === currentIdx;
+                            const circleCls = step.done
+                                ? 'bg-[#0071E3] text-white border-[#0071E3]'
+                                : isActive
+                                ? 'bg-white text-[#0071E3] border-[#0071E3]'
+                                : 'bg-white text-[#AEAEB2] border-gray-200';
+                            const textCls = step.done || isActive
+                                ? 'text-[#1D1D1F] font-semibold'
+                                : 'text-[#86868B] font-medium';
+                            return `
+                                <div class="flex flex-col items-center text-center relative">
+                                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 flex items-center justify-center text-sm sm:text-base transition-all ${circleCls}">
+                                        <i class="${step.done && idx < currentIdx ? 'ri-check-line font-bold' : step.icon}"></i>
+                                    </div>
+                                    <span class="text-[10.5px] sm:text-xs mt-1.5 leading-tight ${textCls}">${escapeHtml(step.label)}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderActionAlert(order) {
+            const r = order.review_status;
+            if (r !== 'needs_clarification' && r !== 'rejected') return '';
+
+            const isRejected = r === 'rejected';
+            const boxCls = isRejected
+                ? 'bg-red-50/90 border-red-200 text-red-900'
+                : 'bg-orange-50/90 border-orange-200 text-orange-900';
+            const iconCls = isRejected ? 'text-red-600 ri-error-warning-fill' : 'text-orange-600 ri-information-fill';
+            const title = isRejected ? t('alert_rejected_title') : t('alert_clarification_title');
+            const reasonText = order.rejection_reason ? order.rejection_reason : t('alert_reason_fallback');
+
+            return `
+                <div class="rounded-2xl border p-4 space-y-2.5 ${boxCls}">
+                    <div class="flex items-start gap-2.5">
+                        <i class="${iconCls} text-lg shrink-0 mt-0.5"></i>
+                        <div class="space-y-1 text-xs sm:text-[13px]">
+                            <div class="font-bold">${escapeHtml(title)}</div>
+                            <p class="leading-relaxed">
+                                <span class="font-semibold">${escapeHtml(t('alert_reason_prefix'))}</span>
+                                ${escapeHtml(reasonText)}
+                            </p>
+                            <p class="text-[11.5px] opacity-85">
+                                ${escapeHtml(t('alert_contact_hint'))} <span class="font-mono font-semibold">#${escapeHtml(order.ref_code)}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <a href="https://www.facebook.com/B.E.C.Activities/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 hover:bg-gray-50 text-xs font-semibold text-[#0071E3] shadow-sm transition-colors">
+                            <i class="ri-facebook-circle-fill text-sm"></i>
+                            <span>Facebook Page</span>
+                        </a>
+                        <a href="https://www.instagram.com/smobec_nu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 hover:bg-gray-50 text-xs font-semibold text-[#0071E3] shadow-sm transition-colors">
+                            <i class="ri-instagram-line text-sm"></i>
+                            <span>IG @smobec_nu</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTrackingBox(order) {
+            if (!order.tracking_number) return '';
+            const track = String(order.tracking_number).trim();
+            const encodedTrack = encodeURIComponent(track);
+            return `
+                <div class="rounded-2xl bg-indigo-50/80 border border-indigo-200/80 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">${escapeHtml(t('tracking_title'))}</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono text-[#1D1D1F] tracking-wider mt-0.5">${escapeHtml(track)}</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button"
+                                onclick="copyTracking('${escapeHtml(track)}', this)"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-indigo-200 hover:bg-indigo-50 text-xs font-semibold text-[#1D1D1F] shadow-sm transition-all active:scale-95">
+                            <i class="ri-file-copy-line text-sm text-[#0071E3]"></i>
+                            <span>${escapeHtml(t('btn_copy'))}</span>
+                        </button>
+                        <a href="https://track.thailandpost.co.th/?trackNumber=${encodedTrack}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-xs font-semibold text-white shadow-sm transition-all active:scale-95">
+                            <i class="ri-external-link-line text-sm"></i>
+                            <span>${escapeHtml(t('btn_track_thpost'))}</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function copyTracking(trackNumber, btnEl) {
+            let ok = false;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(trackNumber);
+                    ok = true;
+                } catch (_) {}
+            }
+            if (!ok) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = trackNumber;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (_) {}
+            }
+            if (ok && btnEl) {
+                const origHtml = btnEl.innerHTML;
+                btnEl.innerHTML = `<i class="ri-check-line text-sm text-emerald-600"></i><span>${escapeHtml(t('btn_copied'))}</span>`;
+                setTimeout(() => {
+                    btnEl.innerHTML = origHtml;
+                }, 1800);
+            }
+        }
+
+        function renderOrders(orders) {
+            const container = document.getElementById('resultsSection');
+            if (!container) return;
+
+            if (!Array.isArray(orders) || orders.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            const countHeader = orders.length > 1
+                ? `<div class="text-xs sm:text-[13px] font-medium text-[#6E6E73] px-1">${escapeHtml(t('results_count_prefix'))} ${orders.length} ${escapeHtml(t('results_count_suffix'))}</div>`
+                : '';
+
+            const cardsHtml = orders.map((order) => {
+                const badge = getStatusBadge(order);
+                const deliveryLabel = order.is_post ? t('delivery_post') : t('delivery_pickup');
+                const itemsHtml = (order.items || []).map((item) => {
+                    const hex = getShirtColorHex(item.shirt_color);
+                    return `
+                        <div class="py-2.5 flex items-center justify-between gap-3">
+                            <div class="flex items-start gap-2.5 min-w-0">
+                                <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0 mt-1" style="background-color: ${hex};"></span>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-[13.5px] font-semibold text-[#1D1D1F] truncate">${escapeHtml(item.shirt_color)}</div>
+                                    <div class="text-[11.5px] text-[#6E6E73]">
+                                        ${escapeHtml(t('size_label'))} ${escapeHtml(item.shirt_size)} · ${escapeHtml(t('number_label'))} #${escapeHtml(item.shirt_number)}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-xs sm:text-[13.5px] font-semibold text-[#1D1D1F] tabular-nums shrink-0">
+                                ${formatCurrency(item.price)}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const addressBlock = order.is_post && order.address_display
+                    ? `<div class="text-xs text-[#6E6E73] leading-relaxed pt-1"><span class="font-medium text-[#424245]">${escapeHtml(t('address_label'))}:</span> ${escapeHtml(order.address_display)}</div>`
+                    : '';
+
+                return `
+                    <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.04)] border border-gray-200/70 space-y-5">
+                        <!-- HEADER -->
+                        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gray-200/80">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-base sm:text-lg font-bold font-mono tracking-wide text-[#1D1D1F]">#${escapeHtml(order.ref_code)}</span>
+                                </div>
+                                <div class="text-[11.5px] sm:text-xs text-[#86868B] mt-0.5">
+                                    ${escapeHtml(t('ordered_at_label'))} ${escapeHtml(formatBangkokDateTime(order.ordered_at))}
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold ${badge.cls}">
+                                <i class="${badge.icon} text-sm"></i>
+                                <span>${escapeHtml(badge.label)}</span>
+                            </span>
+                        </div>
+
+                        ${renderProgressSteps(order)}
+                        ${renderActionAlert(order)}
+                        ${renderTrackingBox(order)}
+
+                        <!-- CUSTOMER & DELIVERY INFO -->
+                        <div class="bg-[#F5F5F7] rounded-2xl p-4 border border-gray-200/70 space-y-4">
+                            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-gray-200/90">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-semibold text-[#1D1D1F]">${escapeHtml(order.customer_name)}</div>
+                                    <div class="text-xs text-[#6E6E73] font-mono">${escapeHtml(order.phone_masked)}</div>
+                                    ${addressBlock}
+                                </div>
+                                <span class="text-[11.5px] font-semibold text-[#0071E3] bg-[#E8F2FC] px-3 py-1 rounded-full shrink-0">
+                                    ${escapeHtml(deliveryLabel)}
+                                </span>
+                            </div>
+
+                            <!-- ITEMS LIST -->
+                            <div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wide text-[#86868B] mb-1">
+                                    ${escapeHtml(t('items_section_title'))}
+                                </div>
+                                <div class="divide-y divide-gray-200/80">
+                                    ${itemsHtml}
+                                </div>
+                            </div>
+
+                            <!-- TOTALS -->
+                            <div class="border-t border-gray-300/90 pt-3 space-y-1.5">
+                                <div class="flex justify-between text-xs sm:text-[13px]">
+                                    <span class="text-[#86868B]">${escapeHtml(t('subtotal_label'))}</span>
+                                    <span class="font-medium text-[#1D1D1F] tabular-nums">${formatCurrency(order.items_total)}</span>
+                                </div>
+                                <div class="flex justify-between text-xs sm:text-[13px]">
+                                    <span class="text-[#86868B]">${escapeHtml(t('shipping_label'))}</span>
+                                    <span class="font-medium text-[#1D1D1F] tabular-nums">${formatCurrency(order.shipping_fee)}</span>
+                                </div>
+                                <div class="flex justify-between items-end pt-1.5">
+                                    <span class="text-sm sm:text-[15px] font-semibold text-[#1D1D1F]">${escapeHtml(t('grand_total_label'))}</span>
+                                    <span class="text-lg sm:text-xl font-bold text-[#0071E3] tabular-nums">${formatCurrency(order.grand_total)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            container.innerHTML = countHeader + cardsHtml;
+        }
+
+        async function handleTrackSubmit(event) {
+            event.preventDefault();
+            hideError();
+
+            const phoneEl = document.getElementById('phoneInput');
+            const refEl = document.getElementById('refInput');
+            const nameEl = document.getElementById('nameInput');
+
+            const cleanPhone = String(phoneEl.value || '').replace(/\D/g, '');
+            phoneEl.value = cleanPhone;
+            if (!/^\d{9,10}$/.test(cleanPhone)) {
+                showError(t('err_phone'));
+                phoneEl.focus();
+                return;
+            }
+
+            const payload = { phone: cleanPhone };
+            if (currentMode === 'ref') {
+                const cleanRef = String(refEl.value || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                refEl.value = cleanRef;
+                if (cleanRef.length < 6) {
+                    showError(t('err_ref'));
+                    refEl.focus();
+                    return;
+                }
+                payload.ref_code = cleanRef;
+            } else {
+                const cleanName = String(nameEl.value || '').trim();
+                if (cleanName.length < 2) {
+                    showError(t('err_name'));
+                    nameEl.focus();
+                    return;
+                }
+                payload.full_name = cleanName;
+            }
+
+            setLoading(true);
+            try {
+                const response = await fetch(`${supabaseUrl}/functions/v1/track-order`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': supabaseKey,
+                        'Authorization': `Bearer ${supabaseKey}`,
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const result = await response.json();
+                if (!response.ok || !result.success || !Array.isArray(result.orders) || result.orders.length === 0) {
+                    lastOrders = null;
+                    renderOrders([]);
+                    showError(response.status === 404 ? t('err_not_found') : (result.error || t('err_not_found')));
+                    return;
+                }
+
+                lastOrders = result.orders;
+                renderOrders(lastOrders);
+                document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (_) {
+                showError(t('err_network'));
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const phoneEl = document.getElementById('phoneInput');
+            const refEl = document.getElementById('refInput');
+
+            if (phoneEl) {
+                phoneEl.addEventListener('input', () => {
+                    phoneEl.value = phoneEl.value.replace(/\D/g, '').slice(0, 10);
+                });
+            }
+            if (refEl) {
+                refEl.addEventListener('input', () => {
+                    refEl.value = refEl.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 12);
+                });
+            }
+
+            let savedLang = 'th';
+            try {
+                savedLang = localStorage.getItem('bec_sports_lang') || 'th';
+            } catch (_) {}
+            setLanguage(savedLang);
+
+            const params = new URLSearchParams(window.location.search);
+            const urlRef = (params.get('ref') || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+            if (urlRef && refEl) {
+                setSearchMode('ref');
+                refEl.value = urlRef.slice(0, 12);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -331,7 +331,7 @@
         }
     </style>
 </head>
-<body class="relative antialiased selection:bg-[#0071E3] selection:text-white pb-24 md:pb-12 bg-white">
+<body class="relative antialiased selection:bg-[#0071E3] selection:text-white bg-white">
 
     <!-- LANGUAGE SWITCHER (Apple-inspired Segmented Control) -->
     <div class="absolute top-3 right-3 md:top-4 md:right-6 z-[60] flex items-center bg-white/90 backdrop-blur-md border border-gray-200/90 rounded-full p-1 shadow-sm">
@@ -568,6 +568,11 @@
                             <div id="storeCountdownText" class="hidden text-xs font-medium text-[#86868B] text-center mt-2 tabular-nums"></div>
                         </div>
 
+                        <a href="track.html" class="w-full h-[46px] rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] shadow-sm">
+                            <i class="ri-search-eye-line text-[#0071E3] text-base"></i>
+                            <span data-i18n="btn_track_order">ตรวจสอบสถานะคำสั่งซื้อ</span>
+                        </a>
+
                         <div class="flex items-center justify-center gap-2.5 pt-1">
                             <a href="https://www.facebook.com/B.E.C.Activities/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 text-xs sm:text-[13px] font-medium text-[#0071E3] shadow-sm transition-colors">
                                 <i class="ri-facebook-circle-fill text-base"></i>
@@ -599,7 +604,7 @@
     </div>
 
     <!-- MAIN APP WRAPPER -->
-    <div id="appScreen" class="hidden max-w-[1340px] mx-auto px-4 md:px-8 py-4 md:py-8 min-h-screen flex flex-col">
+    <div id="appScreen" class="hidden max-w-[1340px] mx-auto px-4 md:px-8 pt-4 md:pt-8 pb-24 md:pb-12 min-h-screen flex flex-col">
         
         <!-- HEADER & STEPPER -->
         <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 sticky top-0 bg-white/95 backdrop-blur-xl z-40 pb-3.5 sm:pb-4 mb-6 md:mb-8 border-b border-gray-200 pt-2 pr-20 sm:pr-24 2xl:pr-0">
@@ -1040,6 +1045,10 @@
                     <i class="ri-download-2-line text-lg"></i>
                     <span data-i18n="btn_save_receipt">บันทึกภาพสรุปคำสั่งซื้อ</span>
                 </button>
+                <a id="successTrackLink" href="track.html" class="w-full bg-white text-[#1D1D1F] border border-[#E5E5EA] font-medium h-[48px] rounded-full hover:bg-gray-50 active:scale-95 transition-all text-[15px] flex items-center justify-center gap-1.5">
+                    <i class="ri-search-eye-line text-base text-[#0071E3]"></i>
+                    <span data-i18n="btn_track_order">ตรวจสอบสถานะคำสั่งซื้อ</span>
+                </a>
                 <button type="button" onclick="location.reload()" class="w-full bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA] font-medium h-[48px] rounded-full hover:bg-gray-200 active:scale-95 transition-all text-[15px]">
                     <span data-i18n="btn_back_home">กลับสู่หน้าแรก</span>
                 </button>
@@ -1084,6 +1093,7 @@
                 note_3: "*** นิสิต ป.ตรี สั่งซื้อได้เฉพาะสีประจำสาขาตนเองเท่านั้น<wbr> (นิสิต ป.โท/เอก ศิษย์เก่า และบุคลากร สั่งซื้อและเลือกสีได้อิสระ)",
                 note_closing: "หมายเหตุ : หลังจากปิดรับพรีออเดอร์<wbr>จะไม่สามารถสั่งซื้อเพิ่มในภายหลังได้",
                 btn_start_order: "ดำเนินการสั่งซื้อ",
+                btn_track_order: "ตรวจสอบสถานะคำสั่งซื้อ",
                 preorder_coming_tag: "เปิดสั่งจองเร็วๆ นี้",
                 order_period_upcoming: "เปิดระบบ 1 ธันวาคม 2569 เวลา 18.00 น. –<wbr> 13 ธันวาคม 2569",
                 btn_locked_order: "เปิดสั่งจอง 1 ธ.ค. 69 · 18.00 น.",
@@ -1247,6 +1257,7 @@
                 note_3: "*** Undergraduate students may only order their major's color (Graduate students, alumni, and staff may order any color).",
                 note_closing: "Note: Additional orders will not be accepted after pre-orders close.",
                 btn_start_order: "Order Now",
+                btn_track_order: "Track Order Status",
                 preorder_coming_tag: "Pre-order Opens Soon",
                 order_period_upcoming: "Opens 1 December 2026 at 18:00 – 13 December 2026",
                 btn_locked_order: "Opens 1 Dec 2026 · 18:00",
@@ -1670,19 +1681,10 @@
         });
 
         const STORE_OPEN_AT_MS = new Date('2026-12-01T18:00:00+07:00').getTime();
-        const STAFF_TEST_CODE = 'smobec14';
         let storeCountdownTimer = null;
 
-        function isStaffTestMode() {
-            try {
-                return new URLSearchParams(window.location.search).get('test') === STAFF_TEST_CODE;
-            } catch (e) {
-                return false;
-            }
-        }
-
         function isStoreOpen() {
-            return Date.now() >= STORE_OPEN_AT_MS || isStaffTestMode();
+            return Date.now() >= STORE_OPEN_AT_MS;
         }
 
         function setI18nContent(el, txt) {
@@ -1755,15 +1757,7 @@
                     btnEl.innerHTML = `<span data-i18n="btn_start_order">${t('btn_start_order', 'ดำเนินการสั่งซื้อ')}</span> <i class="ri-arrow-right-s-line ml-1 text-xl"></i>`;
                 }
                 if (cdEl) {
-                    if (isStaffTestMode() && Date.now() < STORE_OPEN_AT_MS) {
-                        cdEl.textContent = currentLang === 'en'
-                            ? 'Staff Test Mode · Public orders stay locked until 1 Dec 2026 18:00'
-                            : 'โหมดทดสอบทีมงาน · หน้าหลักสำหรับบุคคลทั่วไปยังล็อกถึง 1 ธ.ค. 69 18.00 น.';
-                        cdEl.className = 'text-xs font-semibold text-amber-600 text-center mt-2';
-                        cdEl.classList.remove('hidden');
-                    } else {
-                        cdEl.classList.add('hidden');
-                    }
+                    cdEl.classList.add('hidden');
                 }
             }
         }
@@ -2447,6 +2441,8 @@
             }
             const o = lastSubmittedOrder;
             const refCode = o.orderGroupId ? o.orderGroupId.split('-')[0].toUpperCase() : 'BEC14';
+            const trackLinkEl = document.getElementById('successTrackLink');
+            if (trackLinkEl) trackLinkEl.href = refCode ? 'track.html?ref=' + encodeURIComponent(refCode) : 'track.html';
             const dateStr = o.timestamp.toLocaleString(currentLang === 'en' ? 'en-GB' : 'th-TH', {
                 day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
             });
@@ -2824,34 +2820,6 @@
             setLanguage(savedLang);
             if (!isStoreOpen() && !storeCountdownTimer) {
                 storeCountdownTimer = setInterval(updateStoreOpenState, 1000);
-            }
-
-            if (window.location.hash === '#receipt-demo') {
-                lastSubmittedOrder = {
-                    orderGroupId: '601f90f4-f007-4ea1-9188-a8eab3722dca',
-                    timestamp: new Date(),
-                    fullName: 'นางสาววรนาถ รักสโมสร',
-                    phone: '0952059154',
-                    studentId: '',
-                    shippingMethod: 'post',
-                    shippingAddress: '99 ม.9 ต.ท่าโพธิ์ อ.เมือง จ.พิษณุโลก 65000',
-                    items: [
-                        { color: shirtData['blue'], size: 'XS', num: '14', price: 239 },
-                        { color: shirtData['blue'], size: 'M', num: '9', price: 239 },
-                        { color: shirtData['pink'], size: 'S', num: '14', price: 239 },
-                        { color: shirtData['pink'], size: '2XL', num: '24', price: 249 },
-                        { color: shirtData['purple'], size: 'L', num: '34', price: 239 },
-                        { color: shirtData['red'], size: '4XL', num: '44', price: 249 },
-                        { color: shirtData['red'], size: '8XL', num: '99', price: 259 }
-                    ],
-                    itemsTotal: 1713,
-                    shippingCost: 50,
-                    grandTotal: 1763
-                };
-                renderSuccessSummary();
-                document.getElementById('heroScreen').classList.add('hidden');
-                document.getElementById('appScreen').classList.add('hidden');
-                document.getElementById('successScreen').classList.remove('hidden');
             }
         });
     </script>
