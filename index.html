@@ -568,7 +568,7 @@
                             <div id="storeCountdownText" class="hidden text-xs font-medium text-[#86868B] text-center mt-2 tabular-nums"></div>
                         </div>
 
-                        <a href="track.html" class="w-full h-[46px] rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] shadow-sm">
+                        <a id="heroTrackBtn" href="track.html" class="w-full h-[46px] rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] shadow-sm">
                             <i class="ri-search-eye-line text-[#0071E3] text-base"></i>
                             <span data-i18n="btn_track_order">ตรวจสอบสถานะคำสั่งซื้อ</span>
                         </a>
@@ -1098,6 +1098,10 @@
                 order_period_upcoming: "เปิดระบบ 1 ธันวาคม 2569 เวลา 18.00 น. –<wbr> 13 ธันวาคม 2569",
                 btn_locked_order: "เปิดสั่งจอง 1 ธ.ค. 69 · 18.00 น.",
                 alert_store_locked: "ระบบจะเปิดให้สั่งจองในวันที่ 1 ธันวาคม 2569 เวลา 18.00 น.",
+                preorder_closed_tag: "ปิดรับพรีออเดอร์แล้ว",
+                order_period_closed: "ปิดรับสั่งจองแล้ว (สิ้นสุดวันที่ 13 ธันวาคม 2569)",
+                btn_closed_order: "ปิดรับพรีออเดอร์แล้ว",
+                alert_store_closed: "ปิดรับพรีออเดอร์แล้ว (สิ้นสุดวันที่ 13 ธันวาคม 2569 เวลา 23.59 น.)",
                 hero_preorder_badge: "เปิดสั่งจองถึง 13 ธ.ค. 2569",
                 preorder_status_tag: "เปิดรับพรีออเดอร์",
                 price_tier_title: "ราคาตามขนาดไซซ์",
@@ -1262,6 +1266,10 @@
                 order_period_upcoming: "Opens 1 December 2026 at 18:00 – 13 December 2026",
                 btn_locked_order: "Opens 1 Dec 2026 · 18:00",
                 alert_store_locked: "Pre-orders will open on 1 December 2026 at 18:00 (ICT).",
+                preorder_closed_tag: "Pre-order Closed",
+                order_period_closed: "Pre-order has ended (closed 13 December 2026)",
+                btn_closed_order: "Pre-order Closed",
+                alert_store_closed: "Pre-order has ended (closed 13 December 2026 at 23:59 ICT).",
                 hero_preorder_badge: "Pre-order until 13 Dec 2026",
                 preorder_status_tag: "Pre-order Open",
                 price_tier_title: "Pricing by Size",
@@ -1681,10 +1689,18 @@
         });
 
         const STORE_OPEN_AT_MS = new Date('2026-12-01T18:00:00+07:00').getTime();
+        const STORE_CLOSE_AT_MS = new Date('2026-12-14T00:00:00+07:00').getTime();
         let storeCountdownTimer = null;
 
+        function getStorePhase() {
+            const now = Date.now();
+            if (now < STORE_OPEN_AT_MS) return 'upcoming';
+            if (now >= STORE_CLOSE_AT_MS) return 'closed';
+            return 'open';
+        }
+
         function isStoreOpen() {
-            return Date.now() >= STORE_OPEN_AT_MS;
+            return getStorePhase() === 'open';
         }
 
         function setI18nContent(el, txt) {
@@ -1711,28 +1727,41 @@
         }
 
         function updateStoreOpenState() {
-            const open = isStoreOpen();
+            const phase = getStorePhase();
             const statusEl = document.getElementById('preorderStatusTag');
             const periodEl = document.getElementById('orderPeriodText');
             const btnEl = document.getElementById('startOrderBtn');
             const cdEl = document.getElementById('storeCountdownText');
+            const trackBtnEl = document.getElementById('heroTrackBtn');
+
+            const trackNormalCls = 'w-full h-[46px] rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] shadow-sm';
+            const trackHighlightCls = 'w-full h-[50px] rounded-full bg-[#0071E3] text-white hover:bg-[#0077ED] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[15px] font-semibold shadow-md shadow-blue-500/20';
 
             if (statusEl) {
-                const key = open ? 'preorder_status_tag' : 'preorder_coming_tag';
+                const key = phase === 'open'
+                    ? 'preorder_status_tag'
+                    : (phase === 'closed' ? 'preorder_closed_tag' : 'preorder_coming_tag');
                 statusEl.setAttribute('data-i18n', key);
                 setI18nContent(statusEl, t(key));
             }
             if (periodEl) {
-                const key = open ? 'order_period' : 'order_period_upcoming';
+                const key = phase === 'open'
+                    ? 'order_period'
+                    : (phase === 'closed' ? 'order_period_closed' : 'order_period_upcoming');
                 periodEl.setAttribute('data-i18n', key);
                 setI18nContent(periodEl, t(key));
             }
 
-            if (!open) {
+            if (phase === 'upcoming') {
                 if (btnEl) {
                     btnEl.disabled = true;
                     btnEl.className = 'w-full bg-[#E8E8ED] text-[#6E6E73] font-semibold h-[52px] rounded-full cursor-not-allowed transition-all flex items-center justify-center gap-2 text-[15px]';
                     btnEl.innerHTML = `<i class="ri-time-line text-lg"></i><span>${t('btn_locked_order', 'เปิดสั่งจอง 1 ธ.ค. 69 · 18.00 น.')}</span>`;
+                }
+                if (trackBtnEl) {
+                    trackBtnEl.className = trackNormalCls;
+                    const iconEl = trackBtnEl.querySelector('i');
+                    if (iconEl) iconEl.className = 'ri-search-eye-line text-[#0071E3] text-base';
                 }
                 if (cdEl) {
                     const diffSec = Math.max(0, Math.floor((STORE_OPEN_AT_MS - Date.now()) / 1000));
@@ -1746,15 +1775,34 @@
                         : (d > 0 ? `เปิดระบบในอีก ${d} วัน ${h} ชม. ${pad(m)} นาที ${pad(s)} วินาที` : `เปิดระบบในอีก ${h} ชม. ${pad(m)} นาที ${pad(s)} วินาที`);
                     cdEl.classList.remove('hidden');
                 }
-            } else {
+            } else if (phase === 'closed') {
                 if (storeCountdownTimer) {
                     clearInterval(storeCountdownTimer);
                     storeCountdownTimer = null;
                 }
                 if (btnEl) {
+                    btnEl.disabled = true;
+                    btnEl.className = 'w-full bg-[#E8E8ED] text-[#6E6E73] font-semibold h-[50px] rounded-full cursor-not-allowed transition-all flex items-center justify-center gap-2 text-[15px]';
+                    btnEl.innerHTML = `<i class="ri-lock-line text-lg"></i><span>${t('btn_closed_order', 'ปิดรับพรีออเดอร์แล้ว')}</span>`;
+                }
+                if (trackBtnEl) {
+                    trackBtnEl.className = trackHighlightCls;
+                    const iconEl = trackBtnEl.querySelector('i');
+                    if (iconEl) iconEl.className = 'ri-search-eye-line text-white text-lg';
+                }
+                if (cdEl) {
+                    cdEl.classList.add('hidden');
+                }
+            } else {
+                if (btnEl) {
                     btnEl.disabled = false;
                     btnEl.className = 'w-full bg-[#0071E3] text-white font-semibold h-[52px] rounded-full hover:bg-[#0077ED] active:scale-[0.98] transition-all flex items-center justify-center text-[16px] shadow-md shadow-blue-500/20';
                     btnEl.innerHTML = `<span data-i18n="btn_start_order">${t('btn_start_order', 'ดำเนินการสั่งซื้อ')}</span> <i class="ri-arrow-right-s-line ml-1 text-xl"></i>`;
+                }
+                if (trackBtnEl) {
+                    trackBtnEl.className = trackNormalCls;
+                    const iconEl = trackBtnEl.querySelector('i');
+                    if (iconEl) iconEl.className = 'ri-search-eye-line text-[#0071E3] text-base';
                 }
                 if (cdEl) {
                     cdEl.classList.add('hidden');
@@ -1765,8 +1813,11 @@
         let isOrderInitialized = false;
 
         function startOrder(preselectColor) {
-            if (!isStoreOpen()) {
-                alert(t('alert_store_locked', 'ระบบจะเปิดให้สั่งจองในวันที่ 1 ธันวาคม 2569 เวลา 18.00 น.'));
+            const phase = getStorePhase();
+            if (phase !== 'open') {
+                alert(phase === 'closed'
+                    ? t('alert_store_closed', 'ปิดรับพรีออเดอร์แล้ว (สิ้นสุดวันที่ 13 ธันวาคม 2569 เวลา 23.59 น.)')
+                    : t('alert_store_locked', 'ระบบจะเปิดให้สั่งจองในวันที่ 1 ธันวาคม 2569 เวลา 18.00 น.'));
                 return;
             }
             if (preselectColor && shirtData[preselectColor]) {
@@ -2290,8 +2341,11 @@
         }
 
         async function submitFinalOrder() {
-            if (!isStoreOpen()) {
-                alert(t('alert_store_locked', 'ระบบจะเปิดให้สั่งจองในวันที่ 1 ธันวาคม 2569 เวลา 18.00 น.'));
+            const phase = getStorePhase();
+            if (phase !== 'open') {
+                alert(phase === 'closed'
+                    ? t('alert_store_closed', 'ปิดรับพรีออเดอร์แล้ว (สิ้นสุดวันที่ 13 ธันวาคม 2569 เวลา 23.59 น.)')
+                    : t('alert_store_locked', 'ระบบจะเปิดให้สั่งจองในวันที่ 1 ธันวาคม 2569 เวลา 18.00 น.'));
                 return;
             }
             if(document.getElementById('shipPost').checked && !document.getElementById('inputAddress').value.trim()) {
@@ -2818,7 +2872,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('bec_sports_lang') || 'th';
             setLanguage(savedLang);
-            if (!isStoreOpen() && !storeCountdownTimer) {
+            if (getStorePhase() !== 'closed' && !storeCountdownTimer) {
                 storeCountdownTimer = setInterval(updateStoreOpenState, 1000);
             }
         });

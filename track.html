@@ -67,19 +67,20 @@
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 w-full max-w-[780px] mx-auto px-4 sm:px-6 pt-3 pb-10">
-        <!-- HERO HEADING -->
-        <div class="text-center mb-6 sm:mb-7">
-            <div class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#0071E3] mb-1">
-                BEC SPORTS DAY 14
+    <main id="trackMain" class="flex-1 w-full max-w-[780px] mx-auto px-4 sm:px-6 pt-3 pb-10 flex flex-col justify-center">
+        <div class="w-full">
+            <!-- HERO HEADING -->
+            <div class="text-center mb-6 sm:mb-7">
+                <div class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#0071E3] mb-1">
+                    BEC SPORTS DAY 14
+                </div>
+                <h1 data-i18n="hero_heading" class="text-2xl sm:text-[34px] font-bold tracking-tight text-[#1D1D1F] leading-tight">
+                    ตรวจสอบสถานะคำสั่งซื้อ
+                </h1>
+                <p data-i18n="hero_subheading" class="text-xs sm:text-sm text-[#6E6E73] mt-1.5 [text-wrap:balance] max-w-md mx-auto leading-relaxed">
+                    เช็กผลตรวจสลิป สถานะการผลิต และเลขพัสดุแบบเรียลไทม์
+                </p>
             </div>
-            <h1 data-i18n="hero_heading" class="text-2xl sm:text-[34px] font-bold tracking-tight text-[#1D1D1F] leading-tight">
-                ตรวจสอบสถานะคำสั่งซื้อ
-            </h1>
-            <p data-i18n="hero_subheading" class="text-xs sm:text-sm text-[#6E6E73] mt-1.5">
-                เช็กผลตรวจสลิป สถานะการเตรียมเสื้อ และเลขพัสดุแบบเรียลไทม์
-            </p>
-        </div>
 
         <!-- SEARCH CARD -->
         <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.04)] border border-gray-200/70 mb-6">
@@ -126,7 +127,7 @@
                            autocapitalize="characters"
                            data-i18n-placeholder="ph_ref"
                            placeholder="เช่น 161C83E9"
-                           class="w-full h-12 px-4 rounded-2xl bg-[#F5F5F7] border border-transparent focus:bg-white focus:border-[#0071E3] focus:ring-4 focus:ring-[#0071E3]/10 text-[15px] font-mono uppercase tracking-wider outline-none transition-all" />
+                           class="w-full h-12 px-4 rounded-2xl bg-[#F5F5F7] border border-transparent focus:bg-white focus:border-[#0071E3] focus:ring-4 focus:ring-[#0071E3]/10 text-[15px] font-mono uppercase tracking-wider placeholder:normal-case placeholder:font-sans placeholder:tracking-normal outline-none transition-all" />
                 </div>
 
                 <div id="nameFieldWrap" class="hidden">
@@ -156,8 +157,47 @@
             </form>
         </section>
 
+        <!-- HELPER & CONTACT STRIP (hidden once results are shown) -->
+        <section id="trackHelpStrip" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            <div class="bg-white/85 rounded-2xl p-4 border border-gray-200/70 shadow-sm flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#E8F2FC] text-[#0071E3] flex items-center justify-center shrink-0">
+                    <i class="ri-information-line text-base"></i>
+                </span>
+                <div class="space-y-0.5 text-xs">
+                    <div class="font-semibold text-[#1D1D1F]" data-i18n="help_how_title">วิธีค้นหาคำสั่งซื้อ</div>
+                    <p class="text-[#6E6E73] leading-relaxed" data-i18n="help_how_desc">
+                        ใช้เบอร์โทร 10 หลัก คู่กับรหัสอ้างอิง 8 หลักบนภาพใบสรุป (หรือสลับใช้ชื่อจริงได้หากลืมรหัส)
+                    </p>
+                </div>
+            </div>
+            <div class="bg-white/85 rounded-2xl p-4 border border-gray-200/70 shadow-sm flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#E8F2FC] text-[#0071E3] flex items-center justify-center shrink-0">
+                    <i class="ri-customer-service-2-line text-base"></i>
+                </span>
+                <div class="space-y-2 text-xs">
+                    <div>
+                        <div class="font-semibold text-[#1D1D1F]" data-i18n="help_contact_title">สอบถามสโมสรนิสิตฯ</div>
+                        <p class="text-[#6E6E73] leading-relaxed" data-i18n="help_contact_desc">
+                            พบปัญหาการสั่งซื้อหรือต้องการแก้ไขข้อมูล ติดต่อได้ทางแชท
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="https://www.facebook.com/B.E.C.Activities/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-gray-200/70 text-[11.5px] font-medium text-[#0071E3] transition-colors">
+                            <i class="ri-facebook-circle-fill text-sm"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/smobec_nu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-gray-200/70 text-[11.5px] font-medium text-[#0071E3] transition-colors">
+                            <i class="ri-instagram-line text-sm"></i>
+                            <span>@smobec_nu</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- RESULTS CONTAINER -->
         <section id="resultsSection" class="space-y-4"></section>
+        </div>
     </main>
 
     <!-- FOOTER -->
@@ -195,7 +235,11 @@
                 page_title: 'ตรวจสอบสถานะคำสั่งซื้อ · BEC Sports Day 14',
                 nav_back_home: 'กลับหน้าหลัก',
                 hero_heading: 'ตรวจสอบสถานะคำสั่งซื้อ',
-                hero_subheading: 'เช็กผลตรวจสลิป สถานะการเตรียมเสื้อ และเลขพัสดุแบบเรียลไทม์',
+                hero_subheading: 'เช็กผลตรวจสลิป สถานะการผลิต และเลขพัสดุแบบเรียลไทม์',
+                help_how_title: 'วิธีค้นหาคำสั่งซื้อ',
+                help_how_desc: 'ใช้เบอร์โทร 10 หลัก คู่กับรหัสอ้างอิง 8 หลักบนภาพใบสรุป (หรือสลับใช้ชื่อจริงได้หากลืมรหัส)',
+                help_contact_title: 'สอบถามสโมสรนิสิตฯ',
+                help_contact_desc: 'พบปัญหาการสั่งซื้อหรือต้องการแก้ไขข้อมูล ติดต่อได้ทางแชท',
                 tab_ref_mode: 'รหัสอ้างอิง 8 หลัก',
                 tab_name_mode: 'ลืมรหัส? ใช้ชื่อจริง',
                 label_phone: 'เบอร์โทรศัพท์ที่ใช้สั่งซื้อ (10 หลัก)',
@@ -218,11 +262,13 @@
                 status_needs_clarification: 'ขอข้อมูลเพิ่มเติม',
                 status_rejected: 'ปฏิเสธ / ยกเลิก',
                 status_verified_pending: 'ตรวจสลิปผ่านแล้ว',
+                status_verified_in_production: 'กำลังดำเนินการผลิต',
                 status_verified_packed: 'แพ็กเสื้อแล้ว',
                 status_verified_shipped: 'จัดส่งพัสดุแล้ว',
                 status_verified_picked_up: 'รับเสื้อที่คณะแล้ว',
                 step_ordered: 'ได้รับออเดอร์',
                 step_verified: 'ตรวจสลิปผ่าน',
+                step_in_production: 'กำลังดำเนินการผลิต',
                 step_packed: 'แพ็กเสื้อแล้ว',
                 step_shipped: 'จัดส่งแล้ว',
                 step_picked_up: 'รับที่คณะแล้ว',
@@ -252,7 +298,11 @@
                 page_title: 'Track Order Status · BEC Sports Day 14',
                 nav_back_home: 'Back to Home',
                 hero_heading: 'Track Your Order',
-                hero_subheading: 'Check slip verification, preparation progress, and parcel tracking in real time',
+                hero_subheading: 'Check slip status, production progress, and parcel tracking',
+                help_how_title: 'How to Track',
+                help_how_desc: 'Enter your 10-digit phone number with the 8-char #REF on your receipt (or use your name if forgotten).',
+                help_contact_title: 'Need Help?',
+                help_contact_desc: 'Contact the BEC Student Club if you need help updating order details.',
                 tab_ref_mode: '8-Char Ref Code',
                 tab_name_mode: 'Forgot Ref? Use Name',
                 label_phone: 'Phone Number Used at Checkout (10 digits)',
@@ -275,11 +325,13 @@
                 status_needs_clarification: 'Needs Clarification',
                 status_rejected: 'Rejected / Cancelled',
                 status_verified_pending: 'Payment Verified',
+                status_verified_in_production: 'In Production',
                 status_verified_packed: 'Packed',
                 status_verified_shipped: 'Shipped',
                 status_verified_picked_up: 'Picked Up',
                 step_ordered: 'Ordered',
                 step_verified: 'Verified',
+                step_in_production: 'In Production',
                 step_packed: 'Packed',
                 step_shipped: 'Shipped',
                 step_picked_up: 'Picked Up',
@@ -471,6 +523,13 @@
                         icon: 'ri-archive-line',
                     };
                 }
+                if (f === 'in_production') {
+                    return {
+                        label: t('status_verified_in_production'),
+                        cls: 'bg-blue-50 text-blue-700 border-blue-200',
+                        icon: 'ri-t-shirt-2-line',
+                    };
+                }
                 return {
                     label: t('status_verified_pending'),
                     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -490,12 +549,14 @@
 
             const f = order.fulfillment_status || 'pending';
             const isVerified = r === 'verified';
+            const isInProduction = isVerified && ['in_production', 'packed', 'shipped', 'picked_up'].includes(f);
             const isPacked = isVerified && ['packed', 'shipped', 'picked_up'].includes(f);
             const isCompleted = isVerified && ['shipped', 'picked_up'].includes(f);
 
             const steps = [
                 { label: t('step_ordered'), done: true, icon: 'ri-file-list-3-line' },
                 { label: t('step_verified'), done: isVerified, icon: 'ri-shield-check-line' },
+                { label: t('step_in_production'), done: isInProduction, icon: 'ri-t-shirt-2-line' },
                 { label: t('step_packed'), done: isPacked, icon: 'ri-archive-line' },
                 {
                     label: order.is_post ? t('step_shipped') : t('step_picked_up'),
@@ -505,29 +566,31 @@
             ];
 
             let currentIdx = 0;
-            if (isCompleted) currentIdx = 3;
-            else if (isPacked) currentIdx = 2;
+            if (isCompleted) currentIdx = 4;
+            else if (isPacked) currentIdx = 3;
+            else if (isInProduction) currentIdx = 2;
             else if (isVerified) currentIdx = 1;
 
             return `
-                <div class="bg-[#F5F5F7]/80 rounded-2xl p-4 border border-gray-200/70">
-                    <div class="grid grid-cols-4 gap-1 sm:gap-2 relative">
+                <div class="bg-[#F5F5F7]/80 rounded-2xl p-3 sm:p-4 border border-gray-200/70">
+                    <div class="grid grid-cols-5 gap-1 sm:gap-2 relative">
                         ${steps.map((step, idx) => {
                             const isActive = idx === currentIdx;
+                            const isNext = !step.done && idx === currentIdx + 1;
                             const circleCls = step.done
                                 ? 'bg-[#0071E3] text-white border-[#0071E3]'
-                                : isActive
+                                : isActive || isNext
                                 ? 'bg-white text-[#0071E3] border-[#0071E3]'
                                 : 'bg-white text-[#AEAEB2] border-gray-200';
                             const textCls = step.done || isActive
                                 ? 'text-[#1D1D1F] font-semibold'
                                 : 'text-[#86868B] font-medium';
                             return `
-                                <div class="flex flex-col items-center text-center relative">
+                                <div class="flex flex-col items-center text-center relative min-w-0">
                                     <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 flex items-center justify-center text-sm sm:text-base transition-all ${circleCls}">
                                         <i class="${step.done && idx < currentIdx ? 'ri-check-line font-bold' : step.icon}"></i>
                                     </div>
-                                    <span class="text-[10.5px] sm:text-xs mt-1.5 leading-tight ${textCls}">${escapeHtml(step.label)}</span>
+                                    <span class="text-[10px] sm:text-xs mt-1.5 leading-tight break-words ${textCls}">${escapeHtml(step.label)}</span>
                                 </div>
                             `;
                         }).join('')}
@@ -637,12 +700,25 @@
 
         function renderOrders(orders) {
             const container = document.getElementById('resultsSection');
+            const mainEl = document.getElementById('trackMain');
+            const helpEl = document.getElementById('trackHelpStrip');
             if (!container) return;
 
             if (!Array.isArray(orders) || orders.length === 0) {
                 container.innerHTML = '';
+                if (mainEl) {
+                    mainEl.classList.remove('justify-start');
+                    mainEl.classList.add('justify-center');
+                }
+                if (helpEl) helpEl.classList.remove('hidden');
                 return;
             }
+
+            if (mainEl) {
+                mainEl.classList.remove('justify-center');
+                mainEl.classList.add('justify-start');
+            }
+            if (helpEl) helpEl.classList.add('hidden');
 
             const countHeader = orders.length > 1
                 ? `<div class="text-xs sm:text-[13px] font-medium text-[#6E6E73] px-1">${escapeHtml(t('results_count_prefix'))} ${orders.length} ${escapeHtml(t('results_count_suffix'))}</div>`
