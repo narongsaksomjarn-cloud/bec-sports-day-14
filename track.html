@@ -251,10 +251,16 @@
                 btn_check_status: 'ตรวจสอบสถานะ',
                 btn_checking: 'กำลังค้นหา...',
                 err_phone: 'กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (9–10 หลัก)',
-                err_ref: 'กรุณากรอกรหัสอ้างอิงอย่างน้อย 6 หลัก',
-                err_name: 'กรุณากรอกชื่อผู้สั่งซื้ออย่างน้อย 2 ตัวอักษร',
+                err_ref: 'กรุณากรอกรหัสอ้างอิงให้ครบ 8 หลัก (เช่น 161C83E9)',
+                err_name: 'กรุณากรอกชื่อจริงอย่างน้อย 3 ตัวอักษร',
+                err_rate_limit: 'ค้นหาบ่อยเกินกำหนด กรุณารอสักครู่แล้วลองใหม่อีกครั้ง',
+                retry_wait_prefix: 'กรุณารอประมาณ',
+                retry_wait_sec_unit: 'วินาที',
+                retry_wait_min_unit: 'นาที',
                 err_not_found: 'ไม่พบคำสั่งซื้อ กรุณาตรวจสอบเบอร์โทรศัพท์และข้อมูลยืนยันอีกครั้ง',
                 err_network: 'ไม่สามารถเชื่อมต่อระบบได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง',
+                last_checked_label: 'อัปเดตล่าสุดจากระบบเมื่อ',
+                btn_refresh_status: 'รีเฟรชสถานะ',
                 results_count_prefix: 'พบทั้งหมด',
                 results_count_suffix: 'คำสั่งซื้อ',
                 ordered_at_label: 'สั่งซื้อเมื่อ',
@@ -314,10 +320,16 @@
                 btn_check_status: 'Check Status',
                 btn_checking: 'Searching...',
                 err_phone: 'Please enter a valid 9–10 digit phone number.',
-                err_ref: 'Please enter at least 6 characters of your reference code.',
-                err_name: 'Please enter at least 2 characters of your name.',
+                err_ref: 'Please enter the full 8-character reference code (e.g. 161C83E9).',
+                err_name: 'Please enter at least 3 characters of your first name.',
+                err_rate_limit: 'Too many lookup attempts. Please wait a moment and try again.',
+                retry_wait_prefix: 'Please wait about',
+                retry_wait_sec_unit: 'seconds',
+                retry_wait_min_unit: 'minute(s)',
                 err_not_found: 'No matching order found. Please check your phone number and verification info.',
                 err_network: 'Unable to reach the server right now. Please try again.',
+                last_checked_label: 'Live data checked at',
+                btn_refresh_status: 'Refresh',
                 results_count_prefix: 'Found',
                 results_count_suffix: 'order(s)',
                 ordered_at_label: 'Ordered on',
@@ -362,6 +374,8 @@
         let currentLang = 'th';
         let currentMode = 'ref';
         let lastOrders = null;
+        let lastCheckedAt = null;
+        let lastQueryPayload = null;
 
         function t(key) {
             return (translations[currentLang] && translations[currentLang][key]) || translations.th[key] || key;
@@ -396,6 +410,19 @@
                 hour: '2-digit',
                 minute: '2-digit',
             });
+        }
+
+        function formatBangkokTimeWithSeconds(isoStr) {
+            if (!isoStr) return '-';
+            const date = new Date(isoStr);
+            if (Number.isNaN(date.getTime())) return '-';
+            const timePart = date.toLocaleTimeString(currentLang === 'en' ? 'en-GB' : 'th-TH', {
+                timeZone: 'Asia/Bangkok',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+            });
+            return currentLang === 'th' ? `${timePart} น.` : `${timePart} ICT`;
         }
 
         function formatCurrency(val) {
@@ -720,6 +747,23 @@
             }
             if (helpEl) helpEl.classList.add('hidden');
 
+            const checkedTimeText = formatBangkokTimeWithSeconds(lastCheckedAt || new Date().toISOString());
+            const liveBarHtml = `
+                <div class="bg-white/95 rounded-2xl px-4 py-2.5 border border-gray-200/80 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-xs text-[#6E6E73]">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                        <span>${escapeHtml(t('last_checked_label'))} <span class="font-semibold text-[#1D1D1F] tabular-nums">${escapeHtml(checkedTimeText)}</span></span>
+                    </div>
+                    <button type="button"
+                            id="refreshOrderBtn"
+                            onclick="refreshLastQuery(this)"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F5F7] hover:bg-gray-200/80 active:scale-95 text-xs font-semibold text-[#0071E3] transition-all">
+                        <i class="ri-refresh-line text-sm"></i>
+                        <span>${escapeHtml(t('btn_refresh_status'))}</span>
+                    </button>
+                </div>
+            `;
+
             const countHeader = orders.length > 1
                 ? `<div class="text-xs sm:text-[13px] font-medium text-[#6E6E73] px-1">${escapeHtml(t('results_count_prefix'))} ${orders.length} ${escapeHtml(t('results_count_suffix'))}</div>`
                 : '';
@@ -816,7 +860,76 @@
                 `;
             }).join('');
 
-            container.innerHTML = countHeader + cardsHtml;
+            container.innerHTML = liveBarHtml + countHeader + cardsHtml;
+        }
+
+        function formatRateLimitMessage(retrySec) {
+            const baseMsg = t('err_rate_limit');
+            const sec = Number(retrySec || 0);
+            if (!Number.isFinite(sec) || sec <= 0) return baseMsg;
+            if (sec >= 60) {
+                const mins = Math.ceil(sec / 60);
+                return `${baseMsg} (${t('retry_wait_prefix')} ${mins} ${t('retry_wait_min_unit')})`;
+            }
+            return `${baseMsg} (${t('retry_wait_prefix')} ${Math.ceil(sec)} ${t('retry_wait_sec_unit')})`;
+        }
+
+        async function fetchOrderStatus(payload) {
+            const response = await fetch(`${supabaseUrl}/functions/v1/track-order`, {
+                method: 'POST',
+                cache: 'no-store',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': supabaseKey,
+                    'Authorization': `Bearer ${supabaseKey}`,
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache',
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const result = await response.json();
+            if (response.status === 429) {
+                lastOrders = null;
+                lastCheckedAt = null;
+                renderOrders([]);
+                showError(formatRateLimitMessage(result.retry_after_sec));
+                return false;
+            }
+            if (!response.ok || !result.success || !Array.isArray(result.orders) || result.orders.length === 0) {
+                lastOrders = null;
+                lastCheckedAt = null;
+                renderOrders([]);
+                showError(response.status === 404 ? t('err_not_found') : (result.error || t('err_not_found')));
+                return false;
+            }
+
+            lastQueryPayload = payload;
+            lastCheckedAt = result.checked_at || new Date().toISOString();
+            lastOrders = result.orders;
+            renderOrders(lastOrders);
+            return true;
+        }
+
+        async function refreshLastQuery(btnEl) {
+            if (!lastQueryPayload) return;
+            hideError();
+            if (btnEl) {
+                btnEl.disabled = true;
+                const icon = btnEl.querySelector('i');
+                if (icon) icon.classList.add('animate-spin');
+            }
+            try {
+                await fetchOrderStatus(lastQueryPayload);
+            } catch (_) {
+                showError(t('err_network'));
+            } finally {
+                if (btnEl && btnEl.isConnected) {
+                    btnEl.disabled = false;
+                    const icon = btnEl.querySelector('i');
+                    if (icon) icon.classList.remove('animate-spin');
+                }
+            }
         }
 
         async function handleTrackSubmit(event) {
@@ -839,7 +952,7 @@
             if (currentMode === 'ref') {
                 const cleanRef = String(refEl.value || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
                 refEl.value = cleanRef;
-                if (cleanRef.length < 6) {
+                if (cleanRef.length < 8) {
                     showError(t('err_ref'));
                     refEl.focus();
                     return;
@@ -847,7 +960,7 @@
                 payload.ref_code = cleanRef;
             } else {
                 const cleanName = String(nameEl.value || '').trim();
-                if (cleanName.length < 2) {
+                if (cleanName.length < 3) {
                     showError(t('err_name'));
                     nameEl.focus();
                     return;
@@ -857,27 +970,10 @@
 
             setLoading(true);
             try {
-                const response = await fetch(`${supabaseUrl}/functions/v1/track-order`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'apikey': supabaseKey,
-                        'Authorization': `Bearer ${supabaseKey}`,
-                    },
-                    body: JSON.stringify(payload),
-                });
-
-                const result = await response.json();
-                if (!response.ok || !result.success || !Array.isArray(result.orders) || result.orders.length === 0) {
-                    lastOrders = null;
-                    renderOrders([]);
-                    showError(response.status === 404 ? t('err_not_found') : (result.error || t('err_not_found')));
-                    return;
+                const found = await fetchOrderStatus(payload);
+                if (found) {
+                    document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-
-                lastOrders = result.orders;
-                renderOrders(lastOrders);
-                document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch (_) {
                 showError(t('err_network'));
             } finally {
