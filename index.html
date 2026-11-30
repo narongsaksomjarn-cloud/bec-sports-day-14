@@ -292,11 +292,50 @@
             cursor: zoom-in;
         }
 
+        /* Shared Stage Wordmark (Hero, Step 2 Preview & Zoom Modal) */
+        .stage-card {
+            container-type: inline-size;
+        }
+        .stage-bg-echo {
+            position: absolute;
+            top: 4%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: clamp(2rem, 11.4cqi, 5rem);
+            line-height: 0.85;
+            letter-spacing: 0.04em;
+            color: rgba(255, 255, 255, 0.09);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .stage-bg-word {
+            position: absolute;
+            top: 9.5%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: clamp(2.2rem, 12.6cqi, 5.5rem);
+            line-height: 0.88;
+            letter-spacing: 0.02em;
+            color: rgba(255, 255, 255, 0.96);
+            text-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+        [data-color="pink"] .stage-bg-word,
+        [data-color="pink"] .stage-bg-echo {
+            letter-spacing: 0.16em;
+        }
+
         /* Step 2 Scoped Styles */
         .jersey-customization-page .product-preview-box {
             width: 100%;
             max-width: 340px;
             height: 390px;
+            container-type: inline-size;
             background: radial-gradient(circle at 50% 45%, #3153AA 0%, #182B65 58%, #101D47 100%);
             border-radius: 1.75rem;
             padding: 1.5rem 1.25rem;
@@ -750,9 +789,10 @@
                     <div class="flex flex-col lg:flex-row items-start gap-8 xl:gap-10 w-full">
                         <div class="w-full lg:w-[32%] xl:w-[34%] flex flex-col items-center justify-start shrink-0">
                             <div class="lg:sticky lg:top-24 w-full flex flex-col items-center">
-                                <div id="step2PreviewBox" onclick="openJerseyZoom(currentStep2Color, step2ViewSide)" class="product-preview-box cursor-zoom-in group">
-                                    <div id="step2Watermark" class="font-rockwell uppercase text-white/15 text-[32px] sm:text-[36px] tracking-wider whitespace-nowrap select-none pointer-events-none absolute top-5 left-1/2 -translate-x-1/2 leading-none">BONNIE BELLE</div>
-                                    <img id="shirtPreviewImg" src="./images/jersey-blue-front.png" class="relative z-10 h-[310px] lg:h-[355px] w-auto object-contain mt-6 transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_18px_28px_rgba(0,0,0,0.28)]" alt="Preview Shirt">
+                                <div id="step2PreviewBox" data-color="blue" onclick="openJerseyZoom(currentStep2Color, step2ViewSide)" class="product-preview-box stage-card cursor-zoom-in group">
+                                    <span id="step2WatermarkEcho" class="stage-bg-echo font-rockwell uppercase" aria-hidden="true">BONNIE BELLE</span>
+                                    <div id="step2Watermark" class="stage-bg-word font-rockwell uppercase" aria-hidden="true">BONNIE BELLE</div>
+                                    <img id="shirtPreviewImg" src="./images/jersey-blue-front.png" class="relative z-10 h-[315px] lg:h-[360px] w-auto object-contain mt-8 transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_20px_32px_rgba(0,0,0,0.3)]" alt="Preview Shirt">
                                     <span class="absolute bottom-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shadow-sm group-hover:bg-black/40 transition-colors" aria-hidden="true"><i class="ri-zoom-in-line text-lg"></i></span>
                                 </div>
                                 <div class="inline-flex items-center bg-[#F5F5F7] border border-[#E5E5EA] rounded-full p-1 mt-3 shadow-sm">
@@ -972,13 +1012,16 @@
 
     <!-- JERSEY FULL-SIZE ZOOM MODAL -->
     <div id="jerseyZoomModal" onclick="closeJerseyZoom()" class="fixed inset-0 bg-black/80 hidden z-[120] flex items-center justify-center p-4 backdrop-blur-md transition-opacity">
-        <div id="jerseyZoomCard" onclick="event.stopPropagation()" class="relative w-full max-w-2xl rounded-[32px] p-5 sm:p-8 flex flex-col items-center justify-between overflow-hidden shadow-2xl border border-white/20" style="background: radial-gradient(circle at 50% 45%, #3153AA 0%, #182B65 58%, #101D47 100%);">
-            <button type="button" onclick="closeJerseyZoom()" aria-label="Close zoom preview" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-colors">
+        <div id="jerseyZoomCard" data-color="blue" onclick="event.stopPropagation()" class="stage-card relative w-full max-w-2xl min-h-[460px] sm:min-h-[560px] rounded-[32px] p-5 sm:p-8 flex flex-col items-center justify-between overflow-hidden shadow-2xl border border-white/20" style="background: radial-gradient(circle at 50% 45%, #3153AA 0%, #182B65 58%, #101D47 100%);">
+            <button type="button" onclick="closeJerseyZoom()" aria-label="Close zoom preview" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-colors">
                 <i class="ri-close-line text-2xl"></i>
             </button>
-            <div id="jerseyZoomTitle" class="font-rockwell uppercase text-white/90 text-3xl sm:text-4xl tracking-wider whitespace-nowrap mb-2 select-none">BONNIE BELLE</div>
-            <img id="jerseyZoomImg" src="./images/jersey-blue-front.png" class="w-full max-h-[68vh] object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.38)] select-none" alt="Full Size Jersey Preview">
-            <div class="inline-flex items-center bg-black/25 backdrop-blur-md border border-white/25 rounded-full p-1 mt-4">
+            <span id="jerseyZoomEcho" class="stage-bg-echo font-rockwell uppercase" aria-hidden="true">BONNIE BELLE</span>
+            <div id="jerseyZoomTitle" class="stage-bg-word font-rockwell uppercase" aria-hidden="true">BONNIE BELLE</div>
+            <div class="relative z-10 w-full flex-1 flex items-center justify-center pt-10 sm:pt-14 pb-2">
+                <img id="jerseyZoomImg" src="./images/jersey-blue-front.png" class="w-full max-h-[62vh] object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.38)] select-none" alt="Full Size Jersey Preview">
+            </div>
+            <div class="relative z-20 inline-flex items-center bg-black/25 backdrop-blur-md border border-white/25 rounded-full p-1 mt-2">
                 <button type="button" id="zoomFrontBtn" onclick="setZoomModalSide('front')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] shadow-sm transition-all" data-i18n="view_front">ด้านหน้า</button>
                 <button type="button" id="zoomBackBtn" onclick="setZoomModalSide('back')" class="px-4 py-1.5 rounded-full text-xs font-medium text-white/90 hover:text-white transition-all" data-i18n="view_back">ด้านหลัง</button>
             </div>
@@ -1628,9 +1671,14 @@
 
             const card = document.getElementById('jerseyZoomCard');
             const title = document.getElementById('jerseyZoomTitle');
+            const echo = document.getElementById('jerseyZoomEcho');
             const modal = document.getElementById('jerseyZoomModal');
-            if (card && c.bgStyle) card.style.background = c.bgStyle;
+            if (card) {
+                card.setAttribute('data-color', zoomModalColor);
+                if (c.bgStyle) card.style.background = c.bgStyle;
+            }
             if (title && c.enLabel) title.textContent = c.enLabel;
+            if (echo && c.enLabel) echo.textContent = c.enLabel;
             setZoomModalSide(zoomModalSide);
             if (modal) modal.classList.remove('hidden');
         }
@@ -2068,12 +2116,17 @@
                     imgEl.src = (step2ViewSide === 'back' && colorObj.backImg) ? colorObj.backImg : (colorObj.frontImg || colorObj.img);
                 }
                 const boxEl = document.getElementById('step2PreviewBox');
-                if (boxEl && colorObj.bgStyle) {
-                    boxEl.style.background = colorObj.bgStyle;
+                if (boxEl) {
+                    boxEl.setAttribute('data-color', colorId);
+                    if (colorObj.bgStyle) boxEl.style.background = colorObj.bgStyle;
                 }
                 const wmEl = document.getElementById('step2Watermark');
                 if (wmEl && colorObj.enLabel) {
                     wmEl.textContent = colorObj.enLabel;
+                }
+                const echoEl = document.getElementById('step2WatermarkEcho');
+                if (echoEl && colorObj.enLabel) {
+                    echoEl.textContent = colorObj.enLabel;
                 }
             }
         }
