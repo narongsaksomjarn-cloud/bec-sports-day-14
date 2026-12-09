@@ -34,245 +34,320 @@
             font-weight: 700;
         }
 
-        /* Hero 4-Column Expanding Accordion Showcase */
-        .hero-accordion {
-            display: flex;
-            width: 100%;
-            min-height: 440px;
-            border-radius: 26px;
-            overflow: hidden;
-            box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            background: #132252;
-        }
-        @media (min-width: 1024px) {
-            .hero-accordion {
-                height: 505px;
-                border-radius: 32px;
-            }
-        }
-        @media (min-width: 1280px) {
-            .hero-accordion {
-                height: 525px;
-            }
+        html { scroll-behavior: smooth; }
+
+        /* Model Editorial Lookbook Hero + Real Jersey Collection */
+        .editorial-nav {
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            min-height: 64px;
+            background: rgba(245, 245, 247, 0.92);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-bottom: 1px solid rgba(17, 17, 17, 0.08);
         }
 
-        .hero-panel {
+        .model-hero-slider {
             position: relative;
-            container-type: inline-size;
+            width: 100%;
             overflow: hidden;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            transition: flex 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            background: #0D0F12;
+            height: clamp(460px, 125vw, 540px);
         }
-
-        @media (max-width: 1023px) {
-            .hero-panel {
-                display: none;
-                width: 100%;
-                min-height: 430px;
-                padding: 1.25rem 1rem 1.35rem;
-            }
-            .hero-panel.is-active {
-                display: flex;
+        @media (min-width: 768px) {
+            .model-hero-slider {
+                height: clamp(500px, 65vw, 600px);
+                min-height: 0;
+                max-height: none;
             }
         }
-
         @media (min-width: 1024px) {
-            .hero-panel {
-                flex: 0.78 1 0%;
-                padding: 1.5rem 0.75rem;
+            .model-hero-slider {
+                height: calc(100svh - 68px);
+                min-height: 560px;
+                max-height: min(820px, 64vw);
             }
-            .hero-panel.is-active {
-                flex: 3.35 1 0%;
-                padding: 1.5rem 2rem 1.65rem;
-                cursor: default;
-            }
-            .hero-panel:not(.is-active):hover {
-                flex: 0.92 1 0%;
+        }
+        @media (max-width: 900px) and (orientation: landscape) {
+            .model-hero-slider {
+                height: 440px;
+                min-height: 400px;
+                max-height: 480px;
             }
         }
 
-        .hero-panel + .hero-panel {
-            border-left: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .hero-bg-echo {
+        .model-slide {
             position: absolute;
-            top: 3%;
-            left: 50%;
-            transform: translateX(-50%);
-            white-space: nowrap;
-            font-size: clamp(2.2rem, 4.8vw, 5.1rem);
-            font-size: clamp(2.2rem, 10.2cqi, 5.2rem);
-            line-height: 0.85;
-            letter-spacing: 0.04em;
-            color: rgba(255, 255, 255, 0.09);
-            user-select: none;
-            pointer-events: none;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
             opacity: 0;
-            transition: opacity 0.35s ease;
-        }
-        .hero-panel.is-active .hero-bg-echo {
-            opacity: 1;
-        }
-
-        .hero-bg-word {
-            position: absolute;
-            top: 8.5%;
-            left: 50%;
-            transform: translateX(-50%) scale(0.92);
-            white-space: nowrap;
-            font-size: clamp(2.4rem, 5.2vw, 5.6rem);
-            font-size: clamp(2.4rem, 11.2cqi, 5.8rem);
-            line-height: 0.88;
-            letter-spacing: 0.02em;
-            color: rgba(255, 255, 255, 0.96);
-            text-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
-            user-select: none;
+            visibility: hidden;
             pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.38s ease 0.08s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 1;
+            will-change: opacity, clip-path;
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.75s;
         }
-        .hero-panel.is-active .hero-bg-word {
+        .model-slide.is-prev {
             opacity: 1;
-            transform: translateX(-50%) scale(1);
+            visibility: visible;
+            pointer-events: none;
+            z-index: 2;
+            clip-path: inset(0 0 0 0);
+            transition: opacity 0.65s ease 0.2s, visibility 0s linear 0.88s;
         }
-        .hero-panel[data-color="pink"] .hero-bg-word,
-        .hero-panel[data-color="pink"] .hero-bg-echo {
-            letter-spacing: 0.16em;
+        .model-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: 3;
+            clip-path: inset(0 0 0 0);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+        }
+        .model-slide.is-instant {
+            transition: none !important;
+            animation: none !important;
+            clip-path: inset(0 0 0 0) !important;
         }
 
-        .hero-jersey-wrap {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 0;
+        /* Editorial Film Curtain wipe for Campaign & Duo slides (GPU-accelerated, gentle Apple curve) */
+        @keyframes filmCurtainNext {
+            0%   { clip-path: inset(0 0 0 100%); opacity: 0.92; }
+            100% { clip-path: inset(0 0 0 0);    opacity: 1; }
+        }
+        @keyframes filmCurtainPrev {
+            0%   { clip-path: inset(0 100% 0 0); opacity: 0.92; }
+            100% { clip-path: inset(0 0 0 0);    opacity: 1; }
+        }
+        html:not(.perf-lite) #modelHeroSlider[data-dir="next"] .model-slide.is-active:not(#slide-quad):not(.is-instant) {
+            animation: filmCurtainNext 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        html:not(.perf-lite) #modelHeroSlider[data-dir="prev"] .model-slide.is-active:not(#slide-quad):not(.is-instant) {
+            animation: filmCurtainPrev 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        .hero-jersey-img {
-            object-fit: contain;
-            filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.32));
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, max-height 0.45s ease;
+        .model-slide-photo {
+            transform-origin: var(--photo-origin, center center);
+            transform: scale(calc(var(--photo-scale, 1) * 1.035));
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
             user-select: none;
             -webkit-user-drag: none;
+            will-change: transform;
         }
-        .hero-panel:not(.is-active) .hero-jersey-img {
-            max-height: 235px;
-            width: auto;
-            max-width: 132%;
-            transform: scale(0.95);
-            opacity: 0.94;
-        }
-        .hero-panel:not(.is-active):hover .hero-jersey-img {
-            transform: scale(1.02) translateY(-4px);
-            opacity: 1;
-        }
-        .hero-panel.is-active .hero-jersey-img {
-            max-height: 300px;
-            width: auto;
-            max-width: 92%;
-            transform: translateY(10px) scale(1.06);
-        }
-        @media (min-width: 640px) {
-            .hero-panel.is-active .hero-jersey-img {
-                max-height: 335px;
-            }
-        }
-        @media (min-width: 1024px) {
-            .hero-panel.is-active .hero-jersey-img {
-                max-height: 365px;
-            }
+        .model-slide.is-active .model-slide-photo,
+        .model-slide.is-prev .model-slide-photo {
+            transform: scale(var(--photo-scale, 1));
         }
 
-        .hero-side-toggle {
-            position: absolute;
-            bottom: 16px;
-            right: 16px;
-            z-index: 30;
+        /* Gentle 2-panel & 4-panel Editorial Stagger (compositor-only transform + opacity for smooth 60fps on mobile) */
+        html:not(.perf-lite) #slide-duo .duo-panel {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .hero-panel:not(.is-active) .hero-side-toggle {
+        html:not(.perf-lite) #slide-duo.is-active .duo-panel,
+        html:not(.perf-lite) #slide-duo.is-prev .duo-panel {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        html:not(.perf-lite) #slide-duo.is-active .duo-panel:nth-child(1) { transition-delay: 40ms; }
+        html:not(.perf-lite) #slide-duo.is-active .duo-panel:nth-child(2) { transition-delay: 130ms; }
+
+        html:not(.perf-lite) #slide-quad .quad-panel {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0) scale(1.015);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        html:not(.perf-lite) #slide-quad.is-active .quad-panel,
+        html:not(.perf-lite) #slide-quad.is-prev .quad-panel {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        html:not(.perf-lite) #slide-quad.is-active .quad-panel:nth-child(1) { transition-delay: 0ms; }
+        html:not(.perf-lite) #slide-quad.is-active .quad-panel:nth-child(2) { transition-delay: 85ms; }
+        html:not(.perf-lite) #slide-quad.is-active .quad-panel:nth-child(3) { transition-delay: 170ms; }
+        html:not(.perf-lite) #slide-quad.is-active .quad-panel:nth-child(4) { transition-delay: 255ms; }
+
+        .no-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
-        .hero-major-text {
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
-        }
-        @media (max-width: 639px) {
-            .hero-panel-footer {
-                align-items: flex-start !important;
-                text-align: left !important;
-                padding-right: 0;
-            }
-            .hero-price-row {
-                padding-right: 132px;
-            }
-            .hero-side-toggle {
-                bottom: 14px;
-                right: 12px;
-            }
-        }
 
-        .apple-swatch-btn {
-            width: 28px;
-            height: 28px;
+        .model-dot-btn {
+            width: 7px;
+            height: 7px;
             border-radius: 9999px;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
-            transition: transform 0.2s ease, outline-color 0.2s ease;
-            outline: 2px solid transparent;
-            outline-offset: 2px;
+            background: rgba(255, 255, 255, 0.42);
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
             cursor: pointer;
         }
-        .apple-swatch-btn:not(.is-selected):hover {
-            transform: scale(1.1);
+        .model-dot-btn:hover {
+            background: rgba(255, 255, 255, 0.75);
         }
-        .apple-swatch-btn.is-selected {
-            outline-color: #0071E3;
-            transform: scale(1.06);
-        }
-
-        .hero-panel-strip-label {
-            position: relative;
-            z-index: 15;
-            font-size: 11px;
-            letter-spacing: 0.14em;
-            color: rgba(255, 255, 255, 0.85);
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
-            padding: 4px 12px;
-            border-radius: 999px;
-            white-space: nowrap;
-            transition: opacity 0.25s ease;
-        }
-        .hero-panel.is-active .hero-panel-strip-label {
-            display: none;
+        .model-dot-btn.is-active {
+            width: 24px;
+            background: #FFFFFF;
         }
 
-        .hero-panel-footer {
-            position: relative;
-            z-index: 20;
-            width: 100%;
-            max-width: 440px;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            animation: heroFadeUp 0.4s ease forwards;
+        .model-progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background: rgba(255, 255, 255, 0.18);
+            z-index: 25;
+            pointer-events: none;
         }
-        .hero-panel.is-active .hero-panel-footer {
-            display: flex;
+        .model-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: rgba(255, 255, 255, 0.9);
+            transform-origin: left center;
         }
-        @keyframes heroFadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes modelProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .model-progress-fill.is-running {
+            animation: modelProgress 5.5s linear forwards;
+        }
+
+        /* Natural Apple-style Scroll Reveal (progressive enhancement via html.reveal-ready) */
+        html.reveal-ready:not(.perf-lite) [data-reveal="fade-up"] {
+            opacity: 0;
+            transform: translate3d(0, 18px, 0);
+            transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        html.reveal-ready:not(.perf-lite) [data-reveal="fade-up"].is-revealed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            will-change: auto;
+        }
+        html.reveal-ready:not(.perf-lite) #collectionCarousel .collection-reveal-card {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+                        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+                        box-shadow 0.3s ease;
+            will-change: transform, opacity;
+        }
+        html.reveal-ready:not(.perf-lite) #collectionCarousel.is-revealed .collection-reveal-card {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            will-change: auto;
+        }
+
+        /* Subtle Realistic 3D Jersey Turn (Front <-> Back, crisp with zero blur) */
+        .collection-card-stage {
+            perspective: 900px;
+        }
+        .collection-card-img {
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            transform: rotateY(0deg) scale(1);
+            opacity: 1;
+            transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
+            -webkit-user-drag: none;
+            will-change: transform, opacity;
+        }
+        .collection-card-img.is-flip-out {
+            opacity: 0;
+            transform: rotateY(24deg) scale(0.965);
+            transition: opacity 0.16s cubic-bezier(0.4, 0, 1, 1), transform 0.17s cubic-bezier(0.4, 0, 1, 1);
+        }
+        .collection-card-img.is-flip-out.flip-to-front {
+            transform: rotateY(-24deg) scale(0.965);
+        }
+        .collection-card-img.is-flip-in {
+            opacity: 0;
+            transform: rotateY(-24deg) scale(0.965);
+            transition: none !important;
+        }
+        .collection-card-img.is-flip-in.flip-to-front {
+            transform: rotateY(24deg) scale(0.965);
+        }
+        @media (hover: hover) {
+            .collection-card-stage:hover .collection-card-img:not(.is-flip-out):not(.is-flip-in) {
+                transform: rotateY(0deg) scale(1.04);
+            }
+        }
+
+        #jerseyZoomCard {
+            perspective: 1000px;
+        }
+        #jerseyZoomImg {
+            backface-visibility: hidden;
+            transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #jerseyZoomImg.is-swapping {
+            opacity: 0 !important;
+            transform: rotateY(20deg) scale(0.97) !important;
+            transition: opacity 0.15s ease-in, transform 0.16s ease-in !important;
+        }
+        #jerseyZoomImg.is-swapping.flip-to-front {
+            transform: rotateY(-20deg) scale(0.97) !important;
+        }
+        #jerseyZoomImg.is-swap-in {
+            opacity: 0 !important;
+            transform: rotateY(-20deg) scale(0.97) !important;
+            transition: none !important;
+        }
+        #jerseyZoomImg.is-swap-in.flip-to-front {
+            transform: rotateY(20deg) scale(0.97) !important;
+        }
+
+        /* Automatic graceful degradation on low-memory / low-CPU / Save-Data devices */
+        html.perf-lite .model-slide,
+        html.perf-lite .model-slide.is-active,
+        html.perf-lite .model-slide.is-prev {
+            animation: none !important;
+            clip-path: none !important;
+            will-change: auto;
+        }
+        html.perf-lite .collection-card-img.is-flip-out,
+        html.perf-lite .collection-card-img.is-flip-in,
+        html.perf-lite #jerseyZoomImg.is-swapping,
+        html.perf-lite #jerseyZoomImg.is-swap-in {
+            transform: none !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .model-slide,
+            .model-slide.is-active,
+            .model-slide.is-prev,
+            .model-slide-copy,
+            .duo-panel,
+            .quad-panel,
+            .model-progress-fill,
+            .collection-card-img,
+            .collection-reveal-card,
+            [data-reveal="fade-up"],
+            .fade-in,
+            #jerseyZoomImg {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+                clip-path: none !important;
+                opacity: 1 !important;
+            }
+            .model-slide:not(.is-active) {
+                opacity: 0 !important;
+            }
+            .model-slide-photo {
+                transition: none !important;
+                animation: none !important;
+                transform: scale(var(--photo-scale, 1)) !important;
+            }
         }
         
         .input-field { @apply w-full bg-white border border-apple-border focus:border-apple-blue focus:ring-1 focus:ring-apple-blue rounded-xl h-[58px] px-4 text-[15px] font-medium transition-all outline-none text-apple-text; }
@@ -376,7 +451,7 @@
 <body class="relative antialiased selection:bg-[#0071E3] selection:text-white bg-white">
 
     <!-- LANGUAGE SWITCHER (Apple-inspired Segmented Control) -->
-    <div class="absolute top-3 right-3 md:top-4 md:right-6 z-[60] flex items-center bg-white/90 backdrop-blur-md border border-gray-200/90 rounded-full p-1 shadow-sm">
+    <div class="absolute top-3.5 right-3 sm:top-4 md:right-6 z-[60] flex items-center bg-white/90 backdrop-blur-md border border-gray-200/90 rounded-full p-1 shadow-sm">
         <button type="button" 
                 id="langBtn-th" 
                 onclick="setLanguage('th')" 
@@ -393,256 +468,343 @@
         </button>
     </div>
 
-    <!-- HERO SCREEN -->
-    <div id="heroScreen" class="min-h-[100dvh] flex flex-col items-center relative overflow-hidden z-50 bg-[#F5F5F7] text-[#1D1D1F] px-3 sm:px-5 lg:px-8 pt-3 pb-8">
-        <!-- CENTERED TOP CAMPAIGN HEADER -->
-        <header class="w-full max-w-[1260px] mx-auto text-center pt-2 pb-4 px-16 sm:px-24">
-            <div data-i18n="hero_product_type" class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#0071E3] mb-1">OFFICIAL SPORTS POLO</div>
-            <h1 data-i18n="hero_title" class="text-[28px] sm:text-4xl md:text-[42px] font-bold tracking-tight leading-none text-[#1D1D1F]">
-                BEC Sports Day 14
-            </h1>
+    <!-- HERO SCREEN (Campus Model Lookbook + Real 4-Color Collection) -->
+    <div id="heroScreen" class="min-h-[100dvh] flex flex-col w-full relative overflow-x-hidden z-50 bg-[#F5F5F7] text-[#111111]">
+
+        <!-- APPROVED OFFICIAL HEADER LOCKUP -->
+        <header class="editorial-nav w-full">
+            <div class="max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-2.5 sm:py-3 flex flex-col items-start sm:items-center text-left sm:text-center pr-24 sm:pr-0">
+                <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-[#0071E3] leading-tight" data-i18n="hero_product_type">OFFICIAL SPORTS POLO</span>
+                <a href="#heroScreen" class="text-xl sm:text-2xl md:text-[26px] font-extrabold tracking-tight text-[#1D1D1F] leading-tight mt-0.5 select-none">BEC Sports Day 14</a>
+            </div>
         </header>
 
-        <!-- 4-COLUMN EXPANDING ACCORDION SHOWCASE -->
-        <section class="w-full max-w-[1260px] mx-auto z-10">
-            <div id="heroAccordion" class="hero-accordion">
-                <!-- PANEL 1: BONNIE BELLE (BLUE) -->
-                <div class="hero-panel is-active" data-color="blue"
-                     onclick="setHeroPanel('blue')" onmouseenter="setHeroPanel('blue')"
-                     style="background: radial-gradient(circle at 50% 42%, #3153AA 0%, #182B65 58%, #101D47 100%);">
-                    <span class="hero-bg-echo font-rockwell uppercase" aria-hidden="true">BONNIE BELLE</span>
-                    <h2 class="hero-bg-word font-rockwell uppercase" aria-hidden="true">BONNIE BELLE</h2>
+        <!-- SECTION 1: PURE-PHOTO FULL-BLEED MODEL LOOKBOOK HERO -->
+        <section id="modelHeroSlider" class="model-hero-slider" data-dir="next" aria-label="BEC Sports Day Model Lookbook">
 
-                    <div class="hero-side-toggle flex items-center gap-1 bg-black/25 backdrop-blur-md border border-white/25 rounded-full p-1 text-xs font-medium" onclick="event.stopPropagation()">
-                        <button type="button" onclick="toggleHeroSide('front', event)" data-side-btn="front" class="px-3 py-1 rounded-full bg-white text-[#1D1D1F] font-semibold transition-all" data-i18n="view_front">ด้านหน้า</button>
-                        <button type="button" onclick="toggleHeroSide('back', event)" data-side-btn="back" class="px-3 py-1 rounded-full text-white/90 hover:text-white transition-all" data-i18n="view_back">ด้านหลัง</button>
+            <!-- SLIDE 0: MAIN CAMPAIGN (BEC Sports Day 14 4-Model Group Lookbook) -->
+            <article id="slide-campaign" class="model-slide is-active is-instant">
+                <img src="./images/lookbook/lookbook-group.jpg" alt="BEC Sports Day 14 Group Lookbook" fetchpriority="high" decoding="async"
+                     class="model-slide-photo absolute inset-0 w-full h-full object-cover object-[52%_38%] md:object-[50%_28%]">
+            </article>
+
+            <!-- SLIDE 1: SUB MAIN 1 — DUO LOOKBOOK (Girls Blue+Pink / Boys Red+Purple) -->
+            <article id="slide-duo" class="model-slide">
+                <div class="absolute inset-0 grid grid-cols-1 grid-rows-2 md:grid-cols-2 md:grid-rows-1 gap-[2px] md:gap-[3px] bg-white/15">
+                    <div class="duo-panel relative w-full h-full min-h-0 overflow-hidden">
+                        <img src="./images/lookbook/lookbook-duo-girls.jpg" alt="BEC Bonnie Belle & Peony Duo Lookbook" decoding="async"
+                             class="model-slide-photo w-full h-full object-cover object-[50%_26%] md:object-[50%_20%]">
                     </div>
-
-                    <div class="hero-jersey-wrap pt-8 sm:pt-9 pb-1">
-                        <img src="./images/jersey-blue-front.png" data-color="blue" onclick="handleHeroJerseyClick(event, 'blue')" class="hero-jersey-img" alt="Bonnie Belle Jersey">
-                    </div>
-
-                    <div class="hero-panel-strip-label font-rockwell uppercase">BONNIE BELLE</div>
-
-                    <div class="hero-panel-footer text-white space-y-1.5">
-                        <p class="hero-major-text text-[14.5px] sm:text-[16px] md:text-[17px] font-semibold text-white tracking-wide leading-snug" data-i18n="major_blue">
-                            การบัญชี (ACC) · บริหารธุรกิจ (BA)
-                        </p>
-                        <div class="hero-price-row text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white/95 drop-shadow-sm" data-i18n="hero_price">เริ่มต้นที่ ฿239</div>
+                    <div class="duo-panel relative w-full h-full min-h-0 overflow-hidden">
+                        <img src="./images/lookbook/lookbook-duo-boys.jpg" alt="BEC Cranberry & Plum Mauve Duo Lookbook" decoding="async"
+                             style="--photo-scale: 1.12; --photo-origin: 50% 82%;"
+                             class="model-slide-photo w-full h-full object-cover object-[50%_58%] md:object-[50%_50%]">
                     </div>
                 </div>
+            </article>
 
-                <!-- PANEL 2: PEONY (PINK) -->
-                <div class="hero-panel" data-color="pink"
-                     onclick="setHeroPanel('pink')" onmouseenter="setHeroPanel('pink')"
-                     style="background: radial-gradient(circle at 50% 42%, #EBB5D0 0%, #C97CA0 58%, #A55C7F 100%);">
-                    <span class="hero-bg-echo font-rockwell uppercase" aria-hidden="true">PEONY</span>
-                    <h2 class="hero-bg-word font-rockwell uppercase" aria-hidden="true">PEONY</h2>
-
-                    <div class="hero-side-toggle flex items-center gap-1 bg-black/20 backdrop-blur-md border border-white/30 rounded-full p-1 text-xs font-medium" onclick="event.stopPropagation()">
-                        <button type="button" onclick="toggleHeroSide('front', event)" data-side-btn="front" class="px-3 py-1 rounded-full bg-white text-[#1D1D1F] font-semibold transition-all" data-i18n="view_front">ด้านหน้า</button>
-                        <button type="button" onclick="toggleHeroSide('back', event)" data-side-btn="back" class="px-3 py-1 rounded-full text-white/95 hover:text-white transition-all" data-i18n="view_back">ด้านหลัง</button>
+            <!-- SLIDE 2: SUB MAIN 2 — 4-COLOR SOLO SHOWCASE (Purple -> Blue -> Red -> Pink) -->
+            <article id="slide-quad" class="model-slide">
+                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1 gap-[2px] md:gap-[3px] bg-white/15">
+                    <div class="quad-panel relative w-full h-full min-h-0 overflow-hidden">
+                        <img src="./images/lookbook/lookbook-solo-purple.jpg" alt="Plum Mauve Solo Model" decoding="async"
+                             style="--photo-scale: 1.04; --photo-origin: 38% 18%;"
+                             class="model-slide-photo w-full h-full object-cover object-[22%_20%]">
                     </div>
-
-                    <div class="hero-jersey-wrap pt-8 sm:pt-9 pb-1">
-                        <img src="./images/jersey-pink-front.png" data-color="pink" onclick="handleHeroJerseyClick(event, 'pink')" class="hero-jersey-img" alt="Peony Jersey">
+                    <div class="quad-panel relative w-full h-full min-h-0 overflow-hidden">
+                        <img src="./images/lookbook/lookbook-solo-blue.jpg" alt="Bonnie Belle Solo Model" decoding="async"
+                             style="--photo-scale: 1.18; --photo-origin: 42% 76%;"
+                             class="model-slide-photo w-full h-full object-cover object-[32%_50%]">
                     </div>
-
-                    <div class="hero-panel-strip-label font-rockwell uppercase">PEONY</div>
-
-                    <div class="hero-panel-footer text-white space-y-1.5">
-                        <p class="hero-major-text text-[14.5px] sm:text-[16px] md:text-[17px] font-semibold text-white tracking-wide leading-snug" data-i18n="major_pink">
-                            การเงิน (FIN) · นวัตกรรมฯ (ICM) · การท่องเที่ยว (TOUR)
-                        </p>
-                        <div class="hero-price-row text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white/95 drop-shadow-sm" data-i18n="hero_price">เริ่มต้นที่ ฿239</div>
+                    <div class="quad-panel relative w-full h-full min-h-0 overflow-hidden">
+                        <img src="./images/lookbook/lookbook-solo-red.jpg" alt="Cranberry Solo Model" decoding="async"
+                             style="--photo-scale: 1.15; --photo-origin: 50% 70%;"
+                             class="model-slide-photo w-full h-full object-cover object-[50%_50%]">
                     </div>
-                </div>
-
-                <!-- PANEL 3: PLUM MAUVE (PURPLE) -->
-                <div class="hero-panel" data-color="purple"
-                     onclick="setHeroPanel('purple')" onmouseenter="setHeroPanel('purple')"
-                     style="background: radial-gradient(circle at 50% 42%, #B8A2DE 0%, #8469B3 58%, #634A91 100%);">
-                    <span class="hero-bg-echo font-rockwell uppercase" aria-hidden="true">PLUM MAUVE</span>
-                    <h2 class="hero-bg-word font-rockwell uppercase" aria-hidden="true">PLUM MAUVE</h2>
-
-                    <div class="hero-side-toggle flex items-center gap-1 bg-black/22 backdrop-blur-md border border-white/25 rounded-full p-1 text-xs font-medium" onclick="event.stopPropagation()">
-                        <button type="button" onclick="toggleHeroSide('front', event)" data-side-btn="front" class="px-3 py-1 rounded-full bg-white text-[#1D1D1F] font-semibold transition-all" data-i18n="view_front">ด้านหน้า</button>
-                        <button type="button" onclick="toggleHeroSide('back', event)" data-side-btn="back" class="px-3 py-1 rounded-full text-white/95 hover:text-white transition-all" data-i18n="view_back">ด้านหลัง</button>
-                    </div>
-
-                    <div class="hero-jersey-wrap pt-8 sm:pt-9 pb-1">
-                        <img src="./images/jersey-purple-front.png" data-color="purple" onclick="handleHeroJerseyClick(event, 'purple')" class="hero-jersey-img" alt="Plum Mauve Jersey">
-                    </div>
-
-                    <div class="hero-panel-strip-label font-rockwell uppercase">PLUM MAUVE</div>
-
-                    <div class="hero-panel-footer text-white space-y-1.5">
-                        <p class="hero-major-text text-[14.5px] sm:text-[16px] md:text-[17px] font-semibold text-white tracking-wide leading-snug" data-i18n="major_purple">
-                            ธุรกิจดิจิทัล (DB) · เศรษฐศาสตร์ (ECON)
-                        </p>
-                        <div class="hero-price-row text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white/95 drop-shadow-sm" data-i18n="hero_price">เริ่มต้นที่ ฿239</div>
+                    <div class="quad-panel relative w-full h-full min-h-0 overflow-hidden">
+                        <img src="./images/lookbook/lookbook-solo-pink.jpg" alt="Peony Solo Model" decoding="async"
+                             style="--photo-scale: 1.05; --photo-origin: 48% 35%;"
+                             class="model-slide-photo w-full h-full object-cover object-[46%_45%]">
                     </div>
                 </div>
+            </article>
 
-                <!-- PANEL 4: CRANBERRY (RED) -->
-                <div class="hero-panel" data-color="red"
-                     onclick="setHeroPanel('red')" onmouseenter="setHeroPanel('red')"
-                     style="background: radial-gradient(circle at 50% 42%, #A6282F 0%, #680E13 56%, #450609 100%);">
-                    <span class="hero-bg-echo font-rockwell uppercase" aria-hidden="true">CRANBERRY</span>
-                    <h2 class="hero-bg-word font-rockwell uppercase" aria-hidden="true">CRANBERRY</h2>
+            <!-- SUBTLE VIGNETTE BEHIND BOTTOM CONTROLS ONLY -->
+            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent z-10 pointer-events-none"></div>
 
-                    <div class="hero-side-toggle flex items-center gap-1 bg-black/28 backdrop-blur-md border border-white/25 rounded-full p-1 text-xs font-medium" onclick="event.stopPropagation()">
-                        <button type="button" onclick="toggleHeroSide('front', event)" data-side-btn="front" class="px-3 py-1 rounded-full bg-white text-[#1D1D1F] font-semibold transition-all" data-i18n="view_front">ด้านหน้า</button>
-                        <button type="button" onclick="toggleHeroSide('back', event)" data-side-btn="back" class="px-3 py-1 rounded-full text-white/95 hover:text-white transition-all" data-i18n="view_back">ด้านหลัง</button>
-                    </div>
+            <!-- DESKTOP LEFT/RIGHT EDGE ARROWS -->
+            <button type="button" onclick="stepModelSlide(-1)" aria-label="Previous lookbook slide"
+                    class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-black/35 hover:bg-black/60 backdrop-blur-md border border-white/15 text-white absolute left-5 top-1/2 -translate-y-1/2 z-20 shadow-sm transition-all">
+                <i class="ri-arrow-left-s-line text-xl leading-none"></i>
+            </button>
+            <button type="button" onclick="stepModelSlide(1)" aria-label="Next lookbook slide"
+                    class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-black/35 hover:bg-black/60 backdrop-blur-md border border-white/15 text-white absolute right-5 top-1/2 -translate-y-1/2 z-20 shadow-sm transition-all">
+                <i class="ri-arrow-right-s-line text-xl leading-none"></i>
+            </button>
 
-                    <div class="hero-jersey-wrap pt-8 sm:pt-9 pb-1">
-                        <img src="./images/jersey-red-front.png" data-color="red" onclick="handleHeroJerseyClick(event, 'red')" class="hero-jersey-img" alt="Cranberry Jersey">
-                    </div>
-
-                    <div class="hero-panel-strip-label font-rockwell uppercase">CRANBERRY</div>
-
-                    <div class="hero-panel-footer text-white space-y-1.5">
-                        <p class="hero-major-text text-[14.5px] sm:text-[16px] md:text-[17px] font-semibold text-white tracking-wide leading-snug" data-i18n="major_red">
-                            นิเทศศาสตร์ (CA)
-                        </p>
-                        <div class="hero-price-row text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white/95 drop-shadow-sm" data-i18n="hero_price">เริ่มต้นที่ ฿239</div>
-                    </div>
+            <!-- BOTTOM CENTER DARK FROSTED GLASS PILL CONTROLS -->
+            <div class="absolute bottom-3.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-2.5 bg-black/55 backdrop-blur-md border border-white/15 text-white rounded-full px-3 py-1.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)]">
+                <button type="button" onclick="stepModelSlide(-1)" aria-label="Previous slide"
+                        class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+                    <i class="ri-arrow-left-s-line text-base leading-none"></i>
+                </button>
+                <div class="flex items-center gap-2 px-1" role="tablist" aria-label="Select lookbook slide">
+                    <button type="button" onclick="setModelSlide(0)" data-slide-idx="0" aria-label="Slide 1 Campaign" class="model-dot-btn is-active"></button>
+                    <button type="button" onclick="setModelSlide(1)" data-slide-idx="1" aria-label="Slide 2 Duo Lookbook" class="model-dot-btn"></button>
+                    <button type="button" onclick="setModelSlide(2)" data-slide-idx="2" aria-label="Slide 3 4-Color Solo Lookbook" class="model-dot-btn"></button>
                 </div>
+                <button type="button" onclick="stepModelSlide(1)" aria-label="Next slide"
+                        class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+                    <i class="ri-arrow-right-s-line text-base leading-none"></i>
+                </button>
+                <span class="w-px h-4 bg-white/20 mx-0.5" aria-hidden="true"></span>
+                <span id="modelSlideCounter" class="text-[11px] font-bold tracking-[0.14em] text-white/85 tabular-nums px-0.5">01/03</span>
+                <button type="button" id="btnModelPlayPause" onclick="toggleModelAutoplay()" aria-label="Pause slideshow" title="Pause / Play"
+                        class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+                    <i class="ri-pause-mini-line text-base leading-none"></i>
+                </button>
             </div>
 
-            <!-- APPLE-STYLE CIRCULAR COLOR SWATCH DOCK (< 1024px: MOBILE & TABLET) -->
-            <div id="mobileHeroTabs" class="flex justify-center lg:hidden mt-3">
-                <div class="inline-flex items-center gap-3.5 bg-[#E8E8ED]/85 backdrop-blur-md border border-black/[0.06] rounded-full px-4 py-2.5 shadow-inner">
-                    <button type="button" onclick="setHeroPanel('blue')" data-mobile-color="blue" aria-label="Bonnie Belle"
-                            class="apple-swatch-btn is-selected"
-                            style="background-color: #182B65;"></button>
-                    <button type="button" onclick="setHeroPanel('pink')" data-mobile-color="pink" aria-label="Peony"
-                            class="apple-swatch-btn"
-                            style="background-color: #E7C0D3;"></button>
-                    <button type="button" onclick="setHeroPanel('purple')" data-mobile-color="purple" aria-label="Plum Mauve"
-                            class="apple-swatch-btn"
-                            style="background-color: #C9B6DD;"></button>
-                    <button type="button" onclick="setHeroPanel('red')" data-mobile-color="red" aria-label="Cranberry"
-                            class="apple-swatch-btn"
-                            style="background-color: #630C10;"></button>
-                </div>
+            <!-- SLIM BOTTOM PROGRESS BAR -->
+            <div class="model-progress-bar" aria-hidden="true">
+                <div id="modelProgressFill" class="model-progress-fill"></div>
             </div>
         </section>
 
-        <!-- UNIFIED APPLE INFORMATION CARD BELOW HERO -->
-        <section id="heroInfoSection" class="w-full max-w-[1260px] mx-auto mt-5 lg:mt-6 z-10">
-            <div class="bg-white rounded-[28px] border border-gray-200/85 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] overflow-hidden">
-                <!-- 1. TOP HIGHLIGHT BAND: PRE-ORDER PERIOD & EVENT DATES -->
-                <div class="bg-gradient-to-r from-[#FFF5F5] via-white to-[#F4F8FF] border-b border-gray-200/80 px-5 py-4 sm:px-7 sm:py-5">
-                    <div class="flex flex-col items-center text-center md:flex-row md:items-center md:justify-between md:text-left gap-3.5">
-                        <div>
-                            <span id="preorderStatusTag" class="text-[11px] font-semibold uppercase tracking-wider text-[#D92D20]" data-i18n="preorder_status_tag">เปิดรับพรีออเดอร์</span>
-                            <h2 class="text-lg sm:text-xl md:text-[22px] font-bold text-[#D92D20] tracking-tight leading-snug mt-0.5">
-                                <span id="orderPeriodText" data-i18n="order_period">สั่งจองได้ตั้งแต่บัดนี้ - 13 ธันวาคม 2569</span>
-                            </h2>
-                        </div>
+        <!-- SECTION 2: REAL BEC SPORTS DAY 14 4-COLOR JERSEY COLLECTION -->
+        <section id="collectionSection" class="w-full bg-[#F5F5F7] pt-6 pb-2 sm:pt-8 sm:pb-4 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-[1320px] mx-auto">
+                <div data-reveal="fade-up" class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-4 sm:mb-6">
+                    <div>
+                        <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#0071E3]">OFFICIAL COLLECTION · BEC SPORTS DAY 14</span>
+                        <p class="text-sm text-[#6E6E73] font-medium mt-1">
+                            <span class="lg:hidden">ปัดซ้าย–ขวาเพื่อดูทั้ง 4 สี หรือแตะที่เสื้อเพื่อขยายดูรายละเอียดหน้า–หลัง</span>
+                            <span class="hidden lg:inline">คลิกที่รูปเสื้อเพื่อขยายดูรายละเอียดหน้า–หลัง แล้วเลื่อนลงอ่านเงื่อนไขก่อนสั่งซื้อ</span>
+                        </p>
+                    </div>
 
-                        <div class="inline-flex items-center gap-3 bg-white/95 border border-gray-200/80 rounded-2xl px-4 py-2.5 shadow-sm shrink-0 self-center md:self-auto text-left">
-                            <div class="w-9 h-9 rounded-xl bg-[#F5F5F7] flex items-center justify-center text-[#0071E3] shrink-0">
-                                <i class="ri-calendar-event-fill text-xl leading-none"></i>
-                            </div>
+                    <div class="inline-flex items-center bg-white/90 p-1 rounded-full border border-gray-200/90 shadow-sm self-start md:self-auto shrink-0">
+                        <button type="button" id="btnColFront" onclick="setCollectionViewSide('front')"
+                                class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white shadow-sm transition-all">
+                            ด้านหน้า
+                        </button>
+                        <button type="button" id="btnColBack" onclick="setCollectionViewSide('back')"
+                                class="px-4 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#111111] transition-all">
+                            ด้านหลัง
+                        </button>
+                    </div>
+                </div>
+
+                <div id="collectionCarousel" class="flex overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-5 pb-2 -mx-4 px-4 sm:-mx-6 sm:px-6 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:mx-0 lg:px-0">
+                    <!-- 1. BONNIE BELLE -->
+                    <div style="--reveal-delay: 0ms;" class="collection-reveal-card group w-[78vw] max-w-[300px] sm:w-[44vw] sm:max-w-[340px] shrink-0 snap-center sm:snap-start lg:w-auto lg:max-w-none flex flex-col bg-white rounded-3xl border border-gray-200/80 p-3 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.14)] transition-all">
+                        <div onclick="openJerseyZoom('blue', collectionViewSide)"
+                             class="collection-card-stage relative rounded-2xl h-56 sm:h-64 flex items-center justify-center p-4 cursor-zoom-in overflow-hidden"
+                             style="background: radial-gradient(circle at 50% 45%, #3153AA 0%, #182B65 58%, #101D47 100%);">
+                            <img data-col-img="blue" src="./images/jersey-blue-front.png" alt="Bonnie Belle Jersey" decoding="async"
+                                 class="collection-card-img h-48 sm:h-52 w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)]">
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 transition-opacity shadow-sm">
+                                <i class="ri-zoom-in-line text-sm"></i>
+                            </span>
+                        </div>
+                        <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col justify-between">
                             <div>
-                                <div class="text-[11px] font-medium text-[#86868B]" data-i18n="event_date_label">กำหนดจัดงาน:</div>
-                                <div class="text-sm sm:text-[15px] font-semibold text-[#1D1D1F]" data-i18n="event_date_val">26 - 30 มกราคม 2570</div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background:#182B65;"></span>
+                                    <h3 class="text-base font-extrabold text-[#111111] tracking-tight uppercase">Bonnie Belle</h3>
+                                </div>
+                                <p class="text-xs text-[#6E6E73] font-medium mt-1.5 leading-relaxed" data-i18n="major_blue">การบัญชี (ACC) · บริหารธุรกิจ (BA)</p>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- 2. MAIN 2-COLUMN BODY -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-100">
-                    <!-- LEFT COLUMN (7 COLS): ORDERING GUIDELINES -->
-                    <div class="lg:col-span-7 p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-4">
-                        <div>
-                            <h3 class="text-[17px] sm:text-[19px] font-semibold text-[#1D1D1F] flex items-center gap-2 mb-3.5">
-                                <i class="ri-information-fill text-[#0071E3] text-xl"></i>
-                                <span data-i18n="instruct_title">โปรดอ่านคำแนะนำก่อนสั่งซื้อ</span>
-                            </h3>
-
-                            <div class="bg-[#F5F5F7] rounded-xl px-3.5 py-2.5 mb-3.5 flex items-center gap-2.5">
-                                <i class="ri-checkbox-circle-fill text-green-500 text-lg shrink-0"></i>
-                                <span class="text-[14.5px] sm:text-[15px] font-medium text-[#1D1D1F]" data-i18n="instruct_2">โปรดตรวจทานข้อมูลให้ถูกต้องก่อนกดส่งข้อมูล</span>
-                            </div>
-
-                            <div class="space-y-1.5 text-[14px] sm:text-[14.5px] text-[#424245] leading-relaxed pl-1">
-                                <p data-i18n="note_1">* เมื่อสั่งซื้อแล้วไม่สามารถเปลี่ยนไซส์ได้</p>
-                                <p data-i18n="note_2">** ไม่จำกัดจำนวนการสั่งซื้อ</p>
-                                <p data-i18n="note_3">*** นิสิต ป.ตรี สั่งซื้อได้เฉพาะสีประจำสาขาตนเองเท่านั้น (นิสิต ป.โท/เอก ศิษย์เก่า และบุคลากร สั่งซื้อและเลือกสีได้อิสระ)</p>
-                            </div>
+                    <!-- 2. PEONY -->
+                    <div style="--reveal-delay: 75ms;" class="collection-reveal-card group w-[78vw] max-w-[300px] sm:w-[44vw] sm:max-w-[340px] shrink-0 snap-center sm:snap-start lg:w-auto lg:max-w-none flex flex-col bg-white rounded-3xl border border-gray-200/80 p-3 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.14)] transition-all">
+                        <div onclick="openJerseyZoom('pink', collectionViewSide)"
+                             class="collection-card-stage relative rounded-2xl h-56 sm:h-64 flex items-center justify-center p-4 cursor-zoom-in overflow-hidden"
+                             style="background: radial-gradient(circle at 50% 45%, #EBB5D0 0%, #C97CA0 58%, #A55C7F 100%);">
+                            <img data-col-img="pink" src="./images/jersey-pink-front.png" alt="Peony Jersey" decoding="async"
+                                 class="collection-card-img h-48 sm:h-52 w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)]">
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 transition-opacity shadow-sm">
+                                <i class="ri-zoom-in-line text-sm"></i>
+                            </span>
                         </div>
-
-                        <div class="rounded-xl bg-red-50/90 border border-red-200/75 px-4 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-[#D92D20] flex items-start gap-2">
-                            <i class="ri-error-warning-fill text-base mt-0.5 shrink-0"></i>
-                            <span data-i18n="note_closing">หมายเหตุ : หลังจากปิดรับพรีออเดอร์จะไม่สามารถสั่งซื้อเพิ่มในภายหลังได้</span>
+                        <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background:#C97CA0;"></span>
+                                    <h3 class="text-base font-extrabold text-[#111111] tracking-tight uppercase">Peony</h3>
+                                </div>
+                                <p class="text-xs text-[#6E6E73] font-medium mt-1.5 leading-relaxed" data-i18n="major_pink">การเงิน (FIN) · นวัตกรรมฯ (ICM) · การท่องเที่ยว (TOUR)</p>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- RIGHT COLUMN (5 COLS): PRICING, CTA & CENTERED SOCIALS -->
-                    <div class="lg:col-span-5 p-5 sm:p-6 md:p-7 bg-[#FAFAFC]/70 flex flex-col justify-between gap-4">
-                        <div>
-                            <div class="text-xs font-semibold uppercase tracking-wider text-[#86868B] mb-2.5" data-i18n="price_tier_title">ราคาตามขนาดไซซ์</div>
-                            <div class="grid grid-cols-3 gap-2.5 text-center">
-                                <div class="bg-white rounded-2xl py-3 px-2 border border-gray-200/80 shadow-sm">
-                                    <div class="text-[11px] sm:text-xs text-[#6E6E73] font-medium">XS – XL</div>
-                                    <div class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-0.5">฿239</div>
+                    <!-- 3. PLUM MAUVE -->
+                    <div style="--reveal-delay: 150ms;" class="collection-reveal-card group w-[78vw] max-w-[300px] sm:w-[44vw] sm:max-w-[340px] shrink-0 snap-center sm:snap-start lg:w-auto lg:max-w-none flex flex-col bg-white rounded-3xl border border-gray-200/80 p-3 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.14)] transition-all">
+                        <div onclick="openJerseyZoom('purple', collectionViewSide)"
+                             class="collection-card-stage relative rounded-2xl h-56 sm:h-64 flex items-center justify-center p-4 cursor-zoom-in overflow-hidden"
+                             style="background: radial-gradient(circle at 50% 45%, #B8A2DE 0%, #8469B3 58%, #634A91 100%);">
+                            <img data-col-img="purple" src="./images/jersey-purple-front.png" alt="Plum Mauve Jersey" decoding="async"
+                                 class="collection-card-img h-48 sm:h-52 w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)]">
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 transition-opacity shadow-sm">
+                                <i class="ri-zoom-in-line text-sm"></i>
+                            </span>
+                        </div>
+                        <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background:#8469B3;"></span>
+                                    <h3 class="text-base font-extrabold text-[#111111] tracking-tight uppercase">Plum Mauve</h3>
                                 </div>
-                                <div class="bg-white rounded-2xl py-3 px-2 border border-gray-200/80 shadow-sm">
-                                    <div class="text-[11px] sm:text-xs text-[#6E6E73] font-medium">2XL – 4XL</div>
-                                    <div class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-0.5">฿249</div>
-                                </div>
-                                <div class="bg-white rounded-2xl py-3 px-2 border border-gray-200/80 shadow-sm">
-                                    <div class="text-[11px] sm:text-xs text-[#6E6E73] font-medium">5XL – 10XL</div>
-                                    <div class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-0.5">฿259</div>
-                                </div>
+                                <p class="text-xs text-[#6E6E73] font-medium mt-1.5 leading-relaxed" data-i18n="major_purple">ธุรกิจดิจิทัล (DB) · เศรษฐศาสตร์ (ECON)</p>
                             </div>
                         </div>
+                    </div>
 
-                        <div>
-                            <button type="button" id="startOrderBtn" onclick="startOrder(activeHeroColor)" class="w-full bg-[#0071E3] text-white font-semibold h-[52px] rounded-full hover:bg-[#0077ED] active:scale-[0.98] transition-all flex items-center justify-center text-[16px] shadow-md shadow-blue-500/20">
-                                <span data-i18n="btn_start_order">ดำเนินการสั่งซื้อ</span> <i class="ri-arrow-right-s-line ml-1 text-xl"></i>
-                            </button>
-                            <div id="storeCountdownText" class="hidden text-xs font-medium text-[#86868B] text-center mt-2 tabular-nums"></div>
+                    <!-- 4. CRANBERRY -->
+                    <div style="--reveal-delay: 225ms;" class="collection-reveal-card group w-[78vw] max-w-[300px] sm:w-[44vw] sm:max-w-[340px] shrink-0 snap-center sm:snap-start lg:w-auto lg:max-w-none flex flex-col bg-white rounded-3xl border border-gray-200/80 p-3 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.14)] transition-all">
+                        <div onclick="openJerseyZoom('red', collectionViewSide)"
+                             class="collection-card-stage relative rounded-2xl h-56 sm:h-64 flex items-center justify-center p-4 cursor-zoom-in overflow-hidden"
+                             style="background: radial-gradient(circle at 50% 45%, #A6282F 0%, #680E13 56%, #450609 100%);">
+                            <img data-col-img="red" src="./images/jersey-red-front.png" alt="Cranberry Jersey" decoding="async"
+                                 class="collection-card-img h-48 sm:h-52 w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)]">
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 transition-opacity shadow-sm">
+                                <i class="ri-zoom-in-line text-sm"></i>
+                            </span>
                         </div>
-
-                        <a id="heroTrackBtn" href="track.html" class="w-full h-[46px] rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] shadow-sm">
-                            <i class="ri-search-eye-line text-[#0071E3] text-base"></i>
-                            <span data-i18n="btn_track_order">ตรวจสอบสถานะคำสั่งซื้อ</span>
-                        </a>
-
-                        <div class="flex items-center justify-center gap-2.5 pt-1">
-                            <a href="https://www.facebook.com/B.E.C.Activities/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 text-xs sm:text-[13px] font-medium text-[#0071E3] shadow-sm transition-colors">
-                                <i class="ri-facebook-circle-fill text-base"></i>
-                                <span>Facebook Page</span>
-                            </a>
-                            <a href="https://www.instagram.com/smobec_nu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 text-xs sm:text-[13px] font-medium text-[#0071E3] shadow-sm transition-colors">
-                                <i class="ri-instagram-line text-base"></i>
-                                <span>IG @smobec_nu</span>
-                            </a>
+                        <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background:#680E13;"></span>
+                                    <h3 class="text-base font-extrabold text-[#111111] tracking-tight uppercase">Cranberry</h3>
+                                </div>
+                                <p class="text-xs text-[#6E6E73] font-medium mt-1.5 leading-relaxed" data-i18n="major_red">นิเทศศาสตร์ (CA)</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- COMPACT CENTERED ORGANIZER & PRIVACY FOOTER -->
-        <footer class="w-full max-w-[1260px] mx-auto mt-6 pt-5 border-t border-gray-200/80 text-center space-y-1.5 px-2 z-10">
-            <p class="text-[13px] sm:text-[14px] font-medium text-[#424245] leading-relaxed">
-                <span data-i18n="organizer_name">สโมสรนิสิตคณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร มหาวิทยาลัยนเรศวร</span>
-            </p>
-            <p class="text-[11.5px] sm:text-[12px] text-[#86868B] max-w-3xl mx-auto leading-relaxed">
-                <i class="ri-shield-check-line text-[#0071E3] mr-1 align-middle"></i><span class="font-medium text-[#6E6E73]" data-i18n="privacy_title">แจ้งให้ทราบเกี่ยวกับข้อมูลส่วนบุคคล</span>:
-                <span data-i18n="privacy_desc">ข้อมูลที่กรอกจะใช้เพื่อดำเนินการสั่งจองเสื้อ และประสานงานเกี่ยวกับคำสั่งซื้อเท่านั้น</span>
-            </p>
-            <p class="text-[11px] text-[#AEAEB2] tracking-wide pt-1">
-                Designed &amp; Developed by <span class="font-medium text-[#86868B]">Narongsak Somjarn</span>
-            </p>
-        </footer>
+        <!-- UNIFIED APPLE INFORMATION CARD & FOOTER CANVAS -->
+        <div class="w-full bg-[#F5F5F7] px-3 sm:px-5 lg:px-8 pt-4 sm:pt-5 pb-8">
+            <section id="heroInfoSection" data-reveal="fade-up" class="w-full max-w-[1260px] mx-auto z-10">
+                <div class="bg-white rounded-[28px] border border-gray-200/85 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] overflow-hidden">
+                    <!-- 1. TOP HIGHLIGHT BAND: PRE-ORDER PERIOD & EVENT DATES -->
+                    <div class="bg-gradient-to-r from-[#FFF5F5] via-white to-[#F4F8FF] border-b border-gray-200/80 px-5 py-4 sm:px-7 sm:py-5">
+                        <div class="flex flex-col items-center text-center md:flex-row md:items-center md:justify-between md:text-left gap-3.5">
+                            <div>
+                                <span id="preorderStatusTag" class="text-[11px] font-semibold uppercase tracking-wider text-[#D92D20]" data-i18n="preorder_status_tag">เปิดรับพรีออเดอร์</span>
+                                <h2 class="text-lg sm:text-xl md:text-[22px] font-bold text-[#D92D20] tracking-tight leading-snug mt-0.5">
+                                    <span id="orderPeriodText" data-i18n="order_period">สั่งจองได้ตั้งแต่บัดนี้ - 13 ธันวาคม 2569</span>
+                                </h2>
+                            </div>
+
+                            <div class="inline-flex items-center gap-3 bg-white/95 border border-gray-200/80 rounded-2xl px-4 py-2.5 shadow-sm shrink-0 self-center md:self-auto text-left">
+                                <div class="w-9 h-9 rounded-xl bg-[#F5F5F7] flex items-center justify-center text-[#0071E3] shrink-0">
+                                    <i class="ri-calendar-event-fill text-xl leading-none"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] font-medium text-[#86868B]" data-i18n="event_date_label">กำหนดจัดงาน:</div>
+                                    <div class="text-sm sm:text-[15px] font-semibold text-[#1D1D1F]" data-i18n="event_date_val">26 - 30 มกราคม 2570</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. MAIN 2-COLUMN BODY -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-100">
+                        <!-- LEFT COLUMN (7 COLS): ORDERING GUIDELINES -->
+                        <div class="lg:col-span-7 p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-4">
+                            <div>
+                                <h3 class="text-[17px] sm:text-[19px] font-semibold text-[#1D1D1F] flex items-center gap-2 mb-3.5">
+                                    <i class="ri-information-fill text-[#0071E3] text-xl"></i>
+                                    <span data-i18n="instruct_title">โปรดอ่านคำแนะนำก่อนสั่งซื้อ</span>
+                                </h3>
+
+                                <div class="bg-[#F5F5F7] rounded-xl px-3.5 py-2.5 mb-3.5 flex items-center gap-2.5">
+                                    <i class="ri-checkbox-circle-fill text-green-500 text-lg shrink-0"></i>
+                                    <span class="text-[14.5px] sm:text-[15px] font-medium text-[#1D1D1F]" data-i18n="instruct_2">โปรดตรวจทานข้อมูลให้ถูกต้องก่อนกดส่งข้อมูล</span>
+                                </div>
+
+                                <div class="space-y-1.5 text-[14px] sm:text-[14.5px] text-[#424245] leading-relaxed pl-1">
+                                    <p data-i18n="note_1">* เมื่อสั่งซื้อแล้วไม่สามารถเปลี่ยนไซส์ได้</p>
+                                    <p data-i18n="note_2">** ไม่จำกัดจำนวนการสั่งซื้อ</p>
+                                    <p data-i18n="note_3">*** นิสิต ป.ตรี สั่งซื้อได้เฉพาะสีประจำสาขาตนเองเท่านั้น (นิสิต ป.โท/เอก ศิษย์เก่า และบุคลากร สั่งซื้อและเลือกสีได้อิสระ)</p>
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl bg-red-50/90 border border-red-200/75 px-4 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-[#D92D20] flex items-start gap-2">
+                                <i class="ri-error-warning-fill text-base mt-0.5 shrink-0"></i>
+                                <span data-i18n="note_closing">หมายเหตุ : หลังจากปิดรับพรีออเดอร์จะไม่สามารถสั่งซื้อเพิ่มในภายหลังได้</span>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN (5 COLS): PRICING, CTA & CENTERED SOCIALS -->
+                        <div class="lg:col-span-5 p-5 sm:p-6 md:p-7 bg-[#FAFAFC]/70 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <div class="text-xs font-semibold uppercase tracking-wider text-[#86868B]" data-i18n="price_tier_title">ราคาตามขนาดไซซ์</div>
+                                    <button type="button" onclick="document.getElementById('sizeChartModal').classList.remove('hidden')" class="text-xs font-medium text-[#0071E3] hover:underline" data-i18n="btn_view_size_chart">ดูตารางไซซ์</button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2.5 text-center">
+                                    <div class="bg-white rounded-2xl py-3 px-2 border border-gray-200/80 shadow-sm">
+                                        <div class="text-[11px] sm:text-xs text-[#6E6E73] font-medium">XS – XL</div>
+                                        <div class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-0.5">฿239</div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl py-3 px-2 border border-gray-200/80 shadow-sm">
+                                        <div class="text-[11px] sm:text-xs text-[#6E6E73] font-medium">2XL – 4XL</div>
+                                        <div class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-0.5">฿249</div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl py-3 px-2 border border-gray-200/80 shadow-sm">
+                                        <div class="text-[11px] sm:text-xs text-[#6E6E73] font-medium">5XL – 10XL</div>
+                                        <div class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-0.5">฿259</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button type="button" id="startOrderBtn" onclick="startOrder(activeHeroColor)" class="w-full bg-[#0071E3] text-white font-semibold h-[52px] rounded-full hover:bg-[#0077ED] active:scale-[0.98] transition-all flex items-center justify-center text-[16px] shadow-md shadow-blue-500/20">
+                                    <span data-i18n="btn_start_order">ดำเนินการสั่งซื้อ</span> <i class="ri-arrow-right-s-line ml-1 text-xl"></i>
+                                </button>
+                                <div id="storeCountdownText" class="hidden text-xs font-medium text-[#86868B] text-center mt-2 tabular-nums"></div>
+                            </div>
+
+                            <a id="heroTrackBtn" href="track.html" class="w-full h-[46px] rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] shadow-sm">
+                                <i class="ri-search-eye-line text-[#0071E3] text-base"></i>
+                                <span data-i18n="btn_track_order">ตรวจสอบสถานะคำสั่งซื้อ</span>
+                            </a>
+
+                            <div class="flex items-center justify-center gap-2.5 pt-1">
+                                <a href="https://www.facebook.com/B.E.C.Activities/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 text-xs sm:text-[13px] font-medium text-[#0071E3] shadow-sm transition-colors">
+                                    <i class="ri-facebook-circle-fill text-base"></i>
+                                    <span>Facebook Page</span>
+                                </a>
+                                <a href="https://www.instagram.com/smobec_nu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200/90 hover:bg-gray-50 text-xs sm:text-[13px] font-medium text-[#0071E3] shadow-sm transition-colors">
+                                    <i class="ri-instagram-line text-base"></i>
+                                    <span>IG @smobec_nu</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPACT CENTERED ORGANIZER & PRIVACY FOOTER -->
+            <footer class="w-full max-w-[1260px] mx-auto mt-6 pt-5 border-t border-gray-200/80 text-center space-y-1.5 px-2 z-10">
+                <p class="text-[13px] sm:text-[14px] font-medium text-[#424245] leading-relaxed">
+                    <span data-i18n="organizer_name">สโมสรนิสิตคณะบริหารธุรกิจ เศรษฐศาสตร์และการสื่อสาร มหาวิทยาลัยนเรศวร</span>
+                </p>
+                <p class="text-[11.5px] sm:text-[12px] text-[#86868B] max-w-3xl mx-auto leading-relaxed">
+                    <i class="ri-shield-check-line text-[#0071E3] mr-1 align-middle"></i><span class="font-medium text-[#6E6E73]" data-i18n="privacy_title">แจ้งให้ทราบเกี่ยวกับข้อมูลส่วนบุคคล</span>:
+                    <span data-i18n="privacy_desc">ข้อมูลที่กรอกจะใช้เพื่อดำเนินการสั่งจองเสื้อ และประสานงานเกี่ยวกับคำสั่งซื้อเท่านั้น</span>
+                </p>
+                <p class="text-[11px] text-[#AEAEB2] tracking-wide pt-1">
+                    Designed &amp; Developed by <span class="font-medium text-[#86868B]">Narongsak Somjarn</span>
+                </p>
+            </footer>
+        </div>
     </div>
 
     <!-- MAIN APP WRAPPER -->
@@ -1118,6 +1280,7 @@
                 step_3_indicator: "3. ชำระเงิน",
 
                 hero_collection: "คอลเลกชันใหม่",
+                hero_zoom_btn: "ขยายดูภาพ",
                 hero_title: "BEC Sports Day 14",
                 hero_product_type: "OFFICIAL SPORTS POLO",
                 hero_price: "เริ่มต้นที่ ฿239",
@@ -1286,6 +1449,7 @@
                 step_3_indicator: "3. Payment",
 
                 hero_collection: "NEW COLLECTION",
+                hero_zoom_btn: "Zoom",
                 hero_title: "BEC Sports Day 14",
                 hero_product_type: "OFFICIAL SPORTS POLO",
                 hero_price: "Starting at ฿239",
@@ -1601,22 +1765,295 @@
             }
         };
 
+        const heroOrderColors = ['blue', 'pink', 'purple', 'red'];
+        const sampleModelAssets = [
+            './images/lookbook/lookbook-group.jpg',
+            './images/lookbook/lookbook-duo-girls.jpg',
+            './images/lookbook/lookbook-duo-boys.jpg',
+            './images/lookbook/lookbook-solo-purple.jpg',
+            './images/lookbook/lookbook-solo-blue.jpg',
+            './images/lookbook/lookbook-solo-red.jpg',
+            './images/lookbook/lookbook-solo-pink.jpg'
+        ];
+        const modelSlideIds = ['slide-campaign', 'slide-duo', 'slide-quad'];
+        const MODEL_SLIDE_COUNT = 3;
+        const MODEL_INTERVAL_MS = 5500;
         let activeHeroColor = 'blue';
         let heroViewSide = 'front';
+        let collectionViewSide = 'front';
         let preferredColorFromHero = null;
         let currentStep2Color = 'blue';
         let step2ViewSide = 'front';
+        let zoomSwapTimer = null;
+        let activeModelSlide = 0;
+        let modelAutoTimer = null;
+        let modelSlideCleanupTimer = null;
+        let modelAutoEnabled = true;
+        let modelIsHoverPaused = false;
+        let modelTouchStartX = 0;
+        let modelTouchStartY = 0;
+        const collectionFlipTimers = new WeakMap();
+
+        function prefersReducedMotion() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function isLowPerfDevice() {
+            if (prefersReducedMotion()) return true;
+            const mem = typeof navigator.deviceMemory === 'number' ? navigator.deviceMemory : null;
+            const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : null;
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const saveData = !!(conn && (conn.saveData || /(^|-)2g$/i.test(conn.effectiveType || '')));
+            return (mem !== null && mem <= 2) || (cores !== null && cores <= 2) || saveData;
+        }
+
+        function applyPerformanceProfile() {
+            document.documentElement.classList.toggle('perf-lite', isLowPerfDevice());
+        }
+
+        function shouldModelAutoAdvance() {
+            const hero = document.getElementById('heroScreen');
+            const modal = document.getElementById('jerseyZoomModal');
+            const heroVisible = !!(hero && !hero.classList.contains('hidden'));
+            const modalClosed = !modal || modal.classList.contains('hidden');
+            return modelAutoEnabled && !modelIsHoverPaused && !document.hidden && heroVisible && modalClosed;
+        }
+
+        function updateModelPlayPauseUI() {
+            const btn = document.getElementById('btnModelPlayPause');
+            if (!btn) return;
+            const icon = btn.querySelector('i');
+            if (modelAutoEnabled) {
+                btn.setAttribute('aria-label', 'Pause slideshow');
+                if (icon) icon.className = 'ri-pause-mini-line text-base leading-none';
+            } else {
+                btn.setAttribute('aria-label', 'Play slideshow');
+                if (icon) icon.className = 'ri-play-mini-fill text-base leading-none';
+            }
+        }
+
+        function restartModelProgressBar() {
+            const fill = document.getElementById('modelProgressFill');
+            if (!fill) return;
+            fill.classList.remove('is-running');
+            if (shouldModelAutoAdvance() && !prefersReducedMotion()) {
+                void fill.offsetWidth;
+                fill.classList.add('is-running');
+            }
+        }
+
+        function scheduleModelAutoAdvance() {
+            if (modelAutoTimer) {
+                clearInterval(modelAutoTimer);
+                modelAutoTimer = null;
+            }
+            restartModelProgressBar();
+            if (shouldModelAutoAdvance()) {
+                modelAutoTimer = setInterval(() => {
+                    if (shouldModelAutoAdvance()) {
+                        stepModelSlide(1, true);
+                    }
+                }, MODEL_INTERVAL_MS);
+            }
+        }
+
+        function setModelSlide(idx, fromAuto = false, dirHint = null, isInitial = false) {
+            const nextIdx = ((idx % MODEL_SLIDE_COUNT) + MODEL_SLIDE_COUNT) % MODEL_SLIDE_COUNT;
+            const prevIdx = activeModelSlide;
+            const changed = prevIdx !== nextIdx;
+            const dir = dirHint || (nextIdx < prevIdx ? 'prev' : 'next');
+            const slider = document.getElementById('modelHeroSlider');
+            if (slider) slider.setAttribute('data-dir', dir);
+
+            clearTimeout(modelSlideCleanupTimer);
+            activeModelSlide = nextIdx;
+
+            if (isInitial) {
+                modelSlideIds.forEach((sid, i) => {
+                    const el = document.getElementById(sid);
+                    if (!el) return;
+                    el.classList.remove('is-prev');
+                    el.classList.toggle('is-instant', i === nextIdx);
+                    el.classList.toggle('is-active', i === nextIdx);
+                });
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        modelSlideIds.forEach((sid) => {
+                            const el = document.getElementById(sid);
+                            if (el) el.classList.remove('is-instant');
+                        });
+                    });
+                });
+            } else {
+                const prevEl = changed ? document.getElementById(modelSlideIds[prevIdx]) : null;
+                const nextEl = document.getElementById(modelSlideIds[nextIdx]);
+                modelSlideIds.forEach((sid) => {
+                    const el = document.getElementById(sid);
+                    if (!el) return;
+                    el.classList.remove('is-instant', 'is-prev', 'is-active');
+                });
+                if (prevEl) prevEl.classList.add('is-prev');
+                if (nextEl) {
+                    void nextEl.offsetWidth;
+                    nextEl.classList.add('is-active');
+                }
+                if (prevEl) {
+                    modelSlideCleanupTimer = setTimeout(() => {
+                        prevEl.classList.remove('is-prev');
+                    }, 920);
+                }
+            }
+
+            document.querySelectorAll('[data-slide-idx]').forEach((dot) => {
+                const dotIdx = parseInt(dot.getAttribute('data-slide-idx'), 10);
+                dot.classList.toggle('is-active', dotIdx === nextIdx);
+            });
+            const counterEl = document.getElementById('modelSlideCounter');
+            if (counterEl) {
+                counterEl.textContent = `0${nextIdx + 1}/0${MODEL_SLIDE_COUNT}`;
+            }
+            if (fromAuto) {
+                restartModelProgressBar();
+            } else {
+                scheduleModelAutoAdvance();
+            }
+        }
+
+        function stepModelSlide(delta, fromAuto = false) {
+            setModelSlide(activeModelSlide + delta, fromAuto, delta >= 0 ? 'next' : 'prev', false);
+        }
+
+        function toggleModelAutoplay() {
+            modelAutoEnabled = !modelAutoEnabled;
+            updateModelPlayPauseUI();
+            scheduleModelAutoAdvance();
+        }
+
+        function setCollectionViewSide(side) {
+            if (side !== 'front' && side !== 'back') return;
+            collectionViewSide = side;
+            const fBtn = document.getElementById('btnColFront');
+            const bBtn = document.getElementById('btnColBack');
+            if (fBtn && bBtn) {
+                fBtn.className = side === 'front'
+                    ? 'px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white shadow-sm transition-all'
+                    : 'px-4 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#111111] transition-all';
+                bBtn.className = side === 'back'
+                    ? 'px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white shadow-sm transition-all'
+                    : 'px-4 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#111111] transition-all';
+            }
+            const toFront = side === 'front';
+            const instant = prefersReducedMotion() || isLowPerfDevice();
+            document.querySelectorAll('[data-col-img]').forEach((img, idx) => {
+                const cId = img.getAttribute('data-col-img');
+                const c = shirtData[cId];
+                if (!c) return;
+                const prevTimers = collectionFlipTimers.get(img);
+                if (prevTimers) {
+                    clearTimeout(prevTimers.start);
+                    clearTimeout(prevTimers.swap);
+                }
+                const targetSrc = side === 'back' ? c.backImg : c.frontImg;
+                if (img.getAttribute('src') === targetSrc && !img.classList.contains('is-flip-out') && !img.classList.contains('is-flip-in')) return;
+                if (instant) {
+                    img.src = targetSrc;
+                    img.classList.remove('is-flip-out', 'is-flip-in', 'flip-to-front');
+                    return;
+                }
+                const timers = {};
+                timers.start = setTimeout(() => {
+                    img.classList.toggle('flip-to-front', toFront);
+                    img.classList.remove('is-flip-in');
+                    img.classList.add('is-flip-out');
+                    timers.swap = setTimeout(() => {
+                        img.src = targetSrc;
+                        img.classList.remove('is-flip-out');
+                        img.classList.add('is-flip-in');
+                        void img.offsetWidth;
+                        requestAnimationFrame(() => {
+                            img.classList.remove('is-flip-in');
+                        });
+                    }, 165);
+                }, idx * 45);
+                collectionFlipTimers.set(img, timers);
+            });
+        }
+
+        function initScrollReveal() {
+            const targets = [
+                ...document.querySelectorAll('[data-reveal="fade-up"]'),
+                document.getElementById('collectionCarousel')
+            ].filter(Boolean);
+            if (!targets.length) return;
+
+            if (prefersReducedMotion() || isLowPerfDevice() || typeof IntersectionObserver === 'undefined') {
+                targets.forEach((el) => el.classList.add('is-revealed'));
+                return;
+            }
+
+            document.documentElement.classList.add('reveal-ready');
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+            targets.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.94) {
+                    el.classList.add('is-revealed');
+                } else {
+                    observer.observe(el);
+                }
+            });
+        }
 
         function setHeroPanel(colorId) {
             if (!shirtData[colorId]) return;
             activeHeroColor = colorId;
-            document.querySelectorAll('#heroAccordion .hero-panel').forEach(panel => {
-                const isMatch = panel.getAttribute('data-color') === colorId;
-                panel.classList.toggle('is-active', isMatch);
+            const sec = document.getElementById('collectionSection');
+            if (sec) {
+                sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+            }
+        }
+
+        function initModelSliderEvents() {
+            const slider = document.getElementById('modelHeroSlider');
+            if (!slider) return;
+            slider.addEventListener('mouseenter', () => {
+                modelIsHoverPaused = true;
+                scheduleModelAutoAdvance();
             });
-            document.querySelectorAll('#mobileHeroTabs [data-mobile-color]').forEach(btn => {
-                const isMatch = btn.getAttribute('data-mobile-color') === colorId;
-                btn.classList.toggle('is-selected', isMatch);
+            slider.addEventListener('mouseleave', () => {
+                modelIsHoverPaused = false;
+                scheduleModelAutoAdvance();
+            });
+            slider.addEventListener('touchstart', (ev) => {
+                if (!ev.touches || ev.touches.length !== 1) return;
+                modelTouchStartX = ev.touches[0].clientX;
+                modelTouchStartY = ev.touches[0].clientY;
+            }, { passive: true });
+            slider.addEventListener('touchend', (ev) => {
+                if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+                const dx = ev.changedTouches[0].clientX - modelTouchStartX;
+                const dy = ev.changedTouches[0].clientY - modelTouchStartY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    stepModelSlide(dx < 0 ? 1 : -1, false);
+                }
+            }, { passive: true });
+            document.addEventListener('visibilitychange', scheduleModelAutoAdvance);
+            document.addEventListener('keydown', (ev) => {
+                const hero = document.getElementById('heroScreen');
+                const modal = document.getElementById('jerseyZoomModal');
+                const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
+                if (!hero || hero.classList.contains('hidden')) return;
+                if (modal && !modal.classList.contains('hidden')) return;
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                if (ev.key === 'ArrowRight') stepModelSlide(1, false);
+                else if (ev.key === 'ArrowLeft') stepModelSlide(-1, false);
             });
         }
 
@@ -1624,18 +2061,6 @@
             if (ev) ev.stopPropagation();
             if (side !== 'front' && side !== 'back') return;
             heroViewSide = side;
-            document.querySelectorAll('#heroAccordion .hero-jersey-img').forEach(img => {
-                const col = img.getAttribute('data-color');
-                if (shirtData[col]) {
-                    img.src = side === 'back' ? shirtData[col].backImg : shirtData[col].frontImg;
-                }
-            });
-            document.querySelectorAll('#heroAccordion [data-side-btn]').forEach(btn => {
-                const isMatch = btn.getAttribute('data-side-btn') === side;
-                btn.className = isMatch
-                    ? 'px-3 py-1 rounded-full bg-white text-[#1D1D1F] font-semibold transition-all'
-                    : 'px-3 py-1 rounded-full text-white/95 hover:text-white transition-all';
-            });
         }
 
         function setStep2ViewSide(side) {
@@ -1679,16 +2104,37 @@
             }
             if (title && c.enLabel) title.textContent = c.enLabel;
             if (echo && c.enLabel) echo.textContent = c.enLabel;
-            setZoomModalSide(zoomModalSide);
+            setZoomModalSide(zoomModalSide, true);
             if (modal) modal.classList.remove('hidden');
+            scheduleModelAutoAdvance();
         }
 
-        function setZoomModalSide(side) {
+        function setZoomModalSide(side, immediate = false) {
+            const changed = zoomModalSide !== side;
             zoomModalSide = (side === 'back') ? 'back' : 'front';
             const c = shirtData[zoomModalColor] || shirtData['blue'];
             const img = document.getElementById('jerseyZoomImg');
             if (img && c) {
-                img.src = zoomModalSide === 'back' ? c.backImg : c.frontImg;
+                const targetSrc = zoomModalSide === 'back' ? c.backImg : c.frontImg;
+                const toFront = zoomModalSide === 'front';
+                clearTimeout(zoomSwapTimer);
+                if (immediate || !changed || prefersReducedMotion() || isLowPerfDevice()) {
+                    img.src = targetSrc;
+                    img.classList.remove('is-swapping', 'is-swap-in', 'flip-to-front');
+                } else {
+                    img.classList.toggle('flip-to-front', toFront);
+                    img.classList.remove('is-swap-in');
+                    img.classList.add('is-swapping');
+                    zoomSwapTimer = setTimeout(() => {
+                        img.src = targetSrc;
+                        img.classList.remove('is-swapping');
+                        img.classList.add('is-swap-in');
+                        void img.offsetWidth;
+                        requestAnimationFrame(() => {
+                            img.classList.remove('is-swap-in');
+                        });
+                    }, 155);
+                }
             }
             const fBtn = document.getElementById('zoomFrontBtn');
             const bBtn = document.getElementById('zoomBackBtn');
@@ -1705,6 +2151,7 @@
         function closeJerseyZoom() {
             const modal = document.getElementById('jerseyZoomModal');
             if (modal) modal.classList.add('hidden');
+            scheduleModelAutoAdvance();
         }
 
         document.addEventListener('keydown', (ev) => {
@@ -1803,6 +2250,20 @@
                 setI18nContent(periodEl, t(key));
             }
 
+            const bandBtns = document.querySelectorAll('[data-band-order-btn]');
+            bandBtns.forEach((b) => {
+                if (phase === 'upcoming') {
+                    b.disabled = true;
+                    b.innerHTML = `<i class="ri-time-line text-sm"></i> <span>${t('btn_locked_order', 'เปิดสั่งจอง 1 ธ.ค. 69 · 18.00 น.')}</span>`;
+                } else if (phase === 'closed') {
+                    b.disabled = true;
+                    b.innerHTML = `<i class="ri-lock-line text-sm"></i> <span>${t('btn_closed_order', 'ปิดรับพรีออเดอร์แล้ว')}</span>`;
+                } else {
+                    b.disabled = false;
+                    b.innerHTML = `<span data-i18n="btn_start_order">${t('btn_start_order', 'ดำเนินการสั่งซื้อ')}</span> <span aria-hidden="true">→</span>`;
+                }
+            });
+
             if (phase === 'upcoming') {
                 if (btnEl) {
                     btnEl.disabled = true;
@@ -1876,6 +2337,7 @@
             }
             document.getElementById('heroScreen').classList.add('hidden');
             document.getElementById('appScreen').classList.remove('hidden');
+            scheduleModelAutoAdvance();
             refreshMajorOptions();
             if (!isOrderInitialized) {
                 toggleUserType();
@@ -1887,6 +2349,7 @@
         function backToHome() {
             document.getElementById('appScreen').classList.add('hidden');
             document.getElementById('heroScreen').classList.remove('hidden');
+            scheduleModelAutoAdvance();
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
@@ -2928,9 +3391,36 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('bec_sports_lang') || 'th';
             setLanguage(savedLang);
+            applyPerformanceProfile();
+            modelAutoEnabled = !prefersReducedMotion();
+            setModelSlide(0, true, 'next', true);
+            updateModelPlayPauseUI();
+            initModelSliderEvents();
+            initScrollReveal();
+            scheduleModelAutoAdvance();
             if (getStorePhase() !== 'closed' && !storeCountdownTimer) {
                 storeCountdownTimer = setInterval(updateStoreOpenState, 1000);
             }
+        });
+
+        // Preload sample model photos & all 8 jersey front/back assets
+        window.addEventListener('load', () => {
+            sampleModelAssets.forEach((src) => {
+                const img = new Image();
+                img.decoding = 'async';
+                img.src = src;
+                if (typeof img.decode === 'function') img.decode().catch(() => {});
+            });
+            heroOrderColors.forEach((c) => {
+                const d = shirtData[c];
+                if (!d) return;
+                [d.frontImg, d.backImg].forEach((src) => {
+                    const img = new Image();
+                    img.decoding = 'async';
+                    img.src = src;
+                    if (typeof img.decode === 'function') img.decode().catch(() => {});
+                });
+            });
         });
     </script>
 </body>
